@@ -1,6 +1,6 @@
 # Gamemodes and loadouts
 
-The native format is supported by [SGL's archive/configuration reader](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Configuration.cs) and the game-saved [base templates](https://github.com/SGLifers/SGL/tree/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Data/Bases). [Splitgate-Research](https://github.com/Splitgate-Architects/Splitgate-Research/tree/88e1d7b9160ba76834bf9757730bbe0d68a1258c) supplies independent example payloads and item IDs. SpinGate's earlier recipe/compiler format is an application wrapper around these native payloads.
+Custom modes store a variant asset identifier and contextual option objects inside `payload.json`. [Archive/configuration code](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Configuration.cs), [game-saved payload examples](https://github.com/SGLifers/SGL/tree/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Data/Bases) and [file-format research](https://github.com/Splitgate-Architects/Splitgate-Research/tree/88e1d7b9160ba76834bf9757730bbe0d68a1258c) provide source evidence.
 
 ## Archive and payload
 
@@ -47,13 +47,13 @@ The [72-class / 272-property inventory](game-options.md) includes observed seria
 
 ## Rule inheritance and UI limits
 
-Follow the selected context's `InheritsFrom` chain, checking that keys exist and rejecting cycles. Global-only options can live in another root context. The two playable rule tabs are **Standard Rules** and **Tiebreaker**; other inherited contexts may represent round states. Do not assume the first dictionary entry is Standard Rules or that every child is a playable phase. SGL's per-base audit records the exact standard/tiebreaker context IDs.
+Follow the selected context's `InheritsFrom` chain, checking that keys exist and rejecting cycles. Global-only options can live in another root context. The two playable rule tabs are **Standard Rules** and **Tiebreaker**; other inherited contexts may represent round states. Do not assume the first dictionary entry is Standard Rules or that every child is a playable phase. The per-preset inventory records the observed standard/tiebreaker context IDs.
 
 Read wrapped values through `defaultValue`; preserve `overrides` and unknown fields. Editing a phase must preserve the other playable phase and unrelated components. Whether a property is shared/global depends on the saved structure. `GameMode.GameScoreLimit` and `ScoreLimit.ScoreLimit` are distinct fields, despite similar UI descriptions.
 
-The [180-field mapping table](setting-mappings.md) connects menu/editor labels to exact native option/property names. Its [per-base JSON](../../data/native/settings-audit.json) records visible settings by category and phase. A field exposed in one mode may be an extra in another. UI min/max values are demonstrated slider endpoints; **expanded editor limits are not engine limits**. Selected saved values are not automatically defaults. For example, SWAT templates save precision damage 10000 while the inspected slider displays 2.5; this is evidence of different save/UI representations, not proof that every arbitrary multiplier behaves as expected.
+The [180-entry mapping table](setting-mappings.md) connects recorded labels to exact native option/property names. Its [per-base JSON](../../data/native/settings-audit.json) records visible settings by category and phase. A field exposed in one mode can be absent from another mode's menu. UI min/max values are demonstrated slider endpoints; **they do not establish engine limits**. Selected saved values are not automatically defaults. For example, SWAT templates save precision damage 10000 while the inspected slider displays 2.5; this is evidence of different save/UI representations, not proof that every arbitrary multiplier behaves as expected.
 
-The preserved [115-setting video reference](../settings/advanced-settings.md) provides original descriptions and frame evidence. The later mode audit adds objective options, Bots, Spawning and mode-specific visibility; the inventories intentionally remain separate.
+The preserved [115-setting video reference](../settings/advanced-settings.md) provides original descriptions and frame evidence. The mode-specific inventory also covers objective options, Bots, Spawning and visibility in each preset.
 
 ## Starting loadouts
 
@@ -83,14 +83,14 @@ CustomLoadouts
 | `LoadoutSlot.CustomWeapon.02.Weapon` | Second weapon |
 | `LoadoutSlot.CustomEquipment` | Equipment |
 
-For example, `LoadoutItem:093CD5E84AFB38B00866688E0B862460` is the unarmed/Fists item, not a player GUID. `bAllowLoadoutChangesDuringGameplay` is a separate native toggle. The `None` key is the observed faction bucket used by the current editor; it should not be generalized into an assertion that no other faction buckets exist.
+For example, `LoadoutItem:093CD5E84AFB38B00866688E0B862460` is the unarmed/Fists item, not a player GUID. `bAllowLoadoutChangesDuringGameplay` is a separate native toggle. The `None` key is an observed faction bucket; it should not be generalized into an assertion that no other faction buckets exist.
 
-SGL supports 36 weapon selections and five equipment selections in this catalog. The [73-item combined reference](loadout-items.md) also includes upstream-only perk, powerup and other identifiers. A listed ID does not prove it can be equipped in every slot. `randomWeaponAttachmentSlots` being present does not establish an attachment ID list or a validated editor. Perks and attachment behavior remain research areas; retain existing data rather than inventing mappings.
+The [73-item reference](loadout-items.md) lists weapon, equipment, perk, powerup and other asset identifiers. A listed ID does not prove it is valid in every slot. `randomWeaponAttachmentSlots` being present does not establish a complete attachment-ID list or its runtime behavior. Preserve unfamiliar data rather than inventing mappings.
 
-Infinite reserves and weapon drops are independent native settings. SGL applies the product rule “infinite reserves disables drops”; this is an editor constraint, not proof of automatic engine coupling. Likewise, changing equipment cooldown, damage or friendly fire in a save does not establish all runtime relationships such as teammate damage scaling.
+Infinite reserves and weapon drops are separate native settings. Their presence does not establish automatic coupling. Likewise, equipment cooldown, outgoing damage, melee/precision modifiers and friendly fire are distinct properties; a serialized value alone does not establish relationships such as teammate damage scaling.
 
-## Native versus application formats
+## Preserving a native save
 
-`spingate-mode`, `spingate-payload`, pack wrappers, SGL local history/backup records and shared-library metadata are application formats. Their schema versions, names and checksums do not belong inside a native `payload.json` unless the native structure explicitly calls for them. See [Modes.cs](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Modes.cs) for adapter validation.
+Use a game-saved preset to identify the required option components and inheritance structure. Preserve unknown fields, contexts and per-property overrides. A JSON document wrapped in a third-party recipe or sharing envelope is not itself a native payload; the native root is `Version`, `Variant` and `Options`.
 
-Use an actual saved base when constructing a mode, preserve native identifiers/options, and register the resulting archive through the manifest. Close the game and back up the complete index/referenced saves before any write. This documentation's inspection example performs no write or installation.
+The manifest registers the archive and revision. Close the game and back up the index and referenced saves before changing them, because the running game can overwrite its saved state. The [inspection example](cloud-saves-and-maps.md#read-only-inspection) performs no write or installation.

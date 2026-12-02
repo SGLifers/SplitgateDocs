@@ -160,7 +160,7 @@ Source: [structured inventory](../../data/native/reflected-types.json). Reviewed
 
 ## Upstream engine layout profiles
 
-These 25 profiles are configured upstream, not all independently verified in SGL. Offsets/sizes and their pinned source are in the JSON.
+These 25 profiles describe recorded engine layouts; not every offset has been independently verified. Offsets/sizes and their pinned source are in the JSON.
 
 | Type | Configured offsets/sizes |
 | --- | --- |

@@ -33,14 +33,14 @@ def pairs(rows):
 datasets = {}
 for path in sorted((ROOT / 'data/native').glob('*.json')):
     data = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=pairs)
-    require(data['schemaVersion'] == 1 and data['gameBuild'] == '3.1-643074', 'Unexpected version/build')
+    require(data['schemaVersion'] == 2 and data['gameBuild'] == '3.1-643074', 'Unexpected version/build')
     datasets[path.stem] = data
 require(len(datasets) == 6, 'Unexpected inventory set')
 
 bases = datasets['base-modes']['bases']
 require(len(bases) == 88, 'Base inventory count changed; review descriptions')
-unique(bases, 'id', 'base ID')
-base_ids = {b['id'] for b in bases}
+unique(bases, 'variant', 'native variant')
+base_ids = {b['variant'] for b in bases}
 for base in bases:
     require(base['variant'].startswith('PortalWarsGameVariant:'), 'Invalid native variant')
     require(re.fullmatch('[0-9a-f]{64}', base['sha256']), 'Invalid template checksum')
@@ -60,16 +60,16 @@ for option in options:
 
 fields = datasets['settings-audit']['fields']
 require(len(fields) == 180, 'Setting inventory count changed')
-unique(fields, 'id', 'setting ID')
-field_ids = {f['id'] for f in fields}
+unique(fields, 'reference', 'documentation setting reference')
+field_ids = {f['reference'] for f in fields}
 for field in fields:
-    require((field['option'], field['property']) in properties, 'Setting property absent from native templates: ' + field['id'])
+    require((field['option'], field['property']) in properties, 'Setting property absent from native templates: ' + field['property'])
     require(type(field['wrapped']) is bool, 'Invalid wrapper flag')
     if field['wrapped']:
         shapes = properties[(field['option'], field['property'])]['shapes']
         require(any(isinstance(s, dict) and 'defaultValue' in s for s in shapes), 'Wrapped shape not observed')
 profiles = datasets['settings-audit']['perBase']
-require(len(profiles) == 88 and {p['baseId'] for p in profiles} == base_ids, 'Per-base audit mismatch')
+require(len(profiles) == 88 and {p['variant'] for p in profiles} == base_ids, 'Per-base audit mismatch')
 for profile in profiles:
     require(set(profile['tabs']) == {'Standard Rules', 'Tiebreaker'}, 'Missing playable rule phase')
     for categories in profile['tabs'].values():
@@ -96,18 +96,18 @@ unique(items, 'id', 'loadout item')
 require(len(items) == 73, 'Item count changed')
 for item in items:
     require(re.fullmatch('[0-9A-F]{32}', item['id']), 'Invalid native item ID')
-require(sum(not i['upstreamOnly'] for i in items) == 41, 'SGL catalog boundary changed')
 
 stats = datasets['statistics']
-unique(stats['statistics'], 'id', 'statistic ID')
+unique(stats['statistics'], 'reference', 'documentation statistic reference')
 unique(stats['medalCodes'], 'code', 'medal code')
 require(len(stats['statistics']) == 40 and len(stats['medalCodes']) == 25 and len(stats['compiledGameplayStatTags']) == 32, 'Statistic counts changed')
 require(len(stats['researchGameplayStatTagNames']) == 44 and len(set(stats['researchGameplayStatTagNames'])) == 44, 'Research-tag inventory changed')
 require(set(stats['compiledGameplayStatTags']) <= set(stats['researchGameplayStatTagNames']), 'Compiled tags missing from union')
 require(all(s['nativeName'] in stats['researchGameplayStatTagNames'] for s in stats['statistics'] if 'nativeName' in s), 'Native statistic missing from tag union')
-pilot = [s for s in stats['statistics'] if s['status'] == 'experimental']
-require(len(pilot) == 7 and all(s['publication'] == 'local_pilot_only' for s in pilot), 'Experimental/public boundary changed')
-require(all(s['publication'] == 'not_projected' for s in stats['statistics'] if s['status'] == 'definition_only'), 'Definition treated as metric')
+unverified = [s for s in stats['statistics'] if s['status'] == 'unverified_semantics']
+require(len(unverified) == 7, 'Counter evidence status changed')
+require(all(set(s) <= {'reference','label','source','status','unit','scope','notes','nativeName'}
+            for s in stats['statistics']), 'Unexpected statistic metadata')
 
 for filename, content in render().items():
     require((ROOT/'docs/native'/filename).read_text(encoding='utf-8') == content, 'Generated page stale: ' + filename)
@@ -129,6 +129,9 @@ links = 0
 for page in pages:
     content = page.read_text(encoding='utf-8')
     require(not re.search(r'[A-Za-z]:[\\/]Users[\\/]', content), 'Personal local path in public doc')
+    narrative = re.sub(r'https://[^\s)"<>]+', '', content)
+    require(not re.search(r'\bSGL\b|\bSpinGate\b|\bDiscord\b', narrative, re.I),
+            'Application context in game documentation: ' + page.name)
     for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)', content):
         target = target.split(' "', 1)[0].strip('<>')
         parts = urlsplit(target)
@@ -140,6 +143,11 @@ for page in pages:
         if parts.fragment:
             require(unquote(parts.fragment) in slugs(destination.read_text(encoding='utf-8')), f'Broken fragment: {target}')
         links += 1
+
+for name, data in datasets.items():
+    narrative = re.sub(r'https://[^\s"<>]+', '', json.dumps(data))
+    require(not re.search(r'\bSGL\b|\bSpinGate\b|\bDiscord\b|sglCategory|sgl_catalog|adapterChoices|local_pilot_only',
+                          narrative, re.I), 'Application context in native dataset: ' + name)
 
 # Execute only the explanatory function against synthetic archives, never real saves.
 example = re.search(r'```python\n(.*?)\n```', (ROOT/'docs/native/cloud-saves-and-maps.md').read_text(encoding='utf-8'), re.S).group(1)

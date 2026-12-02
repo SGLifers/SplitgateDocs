@@ -1,603 +1,416 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "reviewedAt": "2026-12-01",
   "gameBuild": "3.1-643074",
   "sourceCommit": "00740a9017b0e81b5562d3c4de7d48ce0bf0944c",
-  "note": "GUIDs identify game assets, not players. Upstream-only items/perks are research listings, not verified usable starting equipment. Attachments remain undocumented.",
+  "note": "Native asset identifiers recorded in game-save and GUID research. Names and categories are descriptive metadata. A listed item is not necessarily valid in every loadout slot; attachment mappings and untested perk behavior remain unknown.",
   "researchSource": "https://github.com/Splitgate-Architects/Splitgate-Research/blob/88e1d7b9160ba76834bf9757730bbe0d68a1258c/loadouts_guid.md",
   "items": [
     {
       "id": "1624541849340FA32BDCC3A8A79CE96E",
       "name": "BFB",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_BFB_Aeros",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "18E2E1CF42165C509C86A88D5569E8E9",
       "name": "Barrage",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_LMG_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "7DF29C914A4F0001F4C26E8E5E6867CE",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "BattlepassChapterID_S0C0",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "BD233BBF47CD7B6C0E29C2B2FA685194",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "BattlepassChapterID_S1C1",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "084CAF694E55FE34F8D1AFA74A361B3D",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "BattlepassChapterID_S1C2",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "ECD3464741D7B9B5210BD0863E863C9D",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "BattlepassChapterID_S1C3",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "D4376C6D4FEAE3EBC7CBA9AF14E2B199",
       "name": "Blink",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_SemiPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "9AFD24304E6EF969609045973CE84515",
       "name": "Blitz",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_Shotgun_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "4FD26655489AF9197643659AB93C36B4",
       "name": "Borealis",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_PlasmaRifle_Meridian",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "706B0E254A33CC7E50D537B0C3C004DF",
       "name": "Cadence",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_Carbine_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "AC9E56D4450DC5EFFE44E69543643D9B",
       "name": "Charger",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_Shotgun_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "5CB0EBF044FFCC45938264BCBBA9A489",
       "name": "Coil",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_ChargePistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "334E5E8E444A78CB1A9FC8B54D9567A7",
       "name": "Deadbolt",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_BoltSniper_Sabrask",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "B1EFD17544E867F4C7435CB0F75D3E62",
       "name": "EMP",
-      "sglCategory": "equipment",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_EMPGrenade",
-      "researchCategory": "Gear"
+      "category": "Gear"
     },
     {
       "id": "093CD5E84AFB38B00866688E0B862460",
       "name": "Fists",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_Unarmed",
-      "researchCategory": "Special"
+      "category": "Special"
     },
     {
       "id": "F323F86E4841627C5922B6874F33DFD5",
       "name": "Fubar",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_RocketLauncher_Sabrask",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "9865AA4E4CBC8AF97515F59653BA4516",
       "name": "Goliath",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_HeavyPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "8F265B1443CFE66E8125F6B4C19C3089",
       "name": "Gravitas",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_PPShotgun_Meridian",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "205A5F104273BCBF88C727B2297CE8A3",
       "name": "Helios",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_SemiPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "BDF7143C4FC4C5745926E983EB770937",
       "name": "Hyperline",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_Carbine_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "C35A03A74D469F258DF1A4B9D08FB633",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_ArmorPlate",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "0136981740660E64FFAC26BE4C88E4B6",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_ArmorUpgrade",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "55E01DB44260271C8C1CAFB442BAFC87",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Bomb_Backpack",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "11BCB8FD42F9A79EDE0C82A9E9E79D6E",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_DeathBox",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "59C29B3D48DDE5A33EC788A4C1DB3FAF",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_AmmoRecycle",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "07B04A004DB4BCF3E88593A9D7335134",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_EyeForEquipment",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "F4B5C38542CA113FBD1ACB84FF414CAB",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_FastHands",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "DAF6AF4B4183DA62F6FBEBAAFF706E9E",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Firewall",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "B8DB73B0445B72FD47C6C082FAB5FECB",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_HeavyPunch",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "A6D2CFA042F207BC7505078E5EA0C096",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Hustle",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "0625E12744D96660CEEEFA8855C14804",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_KillerEquipment",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "238188A645677759480D94B6ED75522B",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_MeleeMend",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "308E725942CFB86C9069F9A9086CC741",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Overclocked",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "003F8D2A49832880ED823DA849B519BE",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Packin",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "D504685E43262FC828DD70B071BE4138",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_QuickDraw",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "C407ABC7487B34EC268731A28DC29C58",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Slide",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "8BFB7C644E8432BDD02366BF2CEE6029",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_SpeedySlayer",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "E3EFA27E4DE269EFAF6D1093CF37EA91",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Tracker",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "417717AE4D5FDB7982B7C782A367D0E8",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Perk_Wayfinder",
-      "researchCategory": "Perks"
+      "category": "Perks"
     },
     {
       "id": "4D03CE0C4BBF47170EAC59B50990D25F",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PortalLauncher",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "2710EA9D4F2EA52A21C9EA8B3228DA42",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PortalLauncherUpgrade",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "AC882C0542B734AB5F38C7908FAC8585",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PortalSkinDefault",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "7B3D128041D2699E0F94D7BF46811407",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PortalSkin_MetalGrinder",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "517D25D746129B3589C2BD8DE938A5F8",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PortalSkin_SeventySeven",
-      "researchCategory": "Unkown"
+      "category": "Unkown"
     },
     {
       "id": "5EEAB2264C18791BA9C900B9AE730372",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PowerUp_Overshield",
-      "researchCategory": "Power Up"
+      "category": "Power Up"
     },
     {
       "id": "7C6B89A84F7E9C2397810289CCC8FAFD",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PowerUp_SpeedBoost",
-      "researchCategory": "Power Up"
+      "category": "Power Up"
     },
     {
       "id": "CD1B707A443C9D9426B9A4AD0DF25B88",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_PowerUp_WallHack",
-      "researchCategory": "Power Up"
+      "category": "Power Up"
     },
     {
       "id": "6E259BF948F12F64C56EDE991B952359",
-      "source": "research_guid_list",
-      "upstreamOnly": true,
       "assetName": "ID_Splitball",
-      "researchCategory": "Special"
+      "category": "Special"
     },
     {
       "id": "77926C144CB729A4F31514A7979BDBB4",
       "name": "Jackhammer",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_BurstRifle_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "9D7C48984E9F29144C43D595DEA27FBA",
       "name": "Juke",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_BurstPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "A6CA3A394267C5247E093B80CE95B37F",
       "name": "Orion",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_ChargeCarbine_Meridian",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "13CDC34E4A9A5C7ED22DE89EF6B11524",
       "name": "Phasma",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_SMG_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "C1F6DF674AA59A0AA2103CA6E33A30B2",
       "name": "Plow",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_Shotgun_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "B231C0EE419E1EB575E26D8469A8581B",
       "name": "Porta-Portal",
-      "sglCategory": "equipment",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_Aeros_PortaPortal",
-      "researchCategory": "Gear"
+      "category": "Gear"
     },
     {
       "id": "4C4EAD1642B6DE34E8E6C6A3BE96DC42",
       "name": "Pulse",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_BurstRifle_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "1848DABD4ED821D6C97922AE2744032D",
       "name": "Punch",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_HeavyPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "DB76F68E45E64BEE07C9E78FCDA6E30C",
       "name": "Quantum",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_BurstRifle_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "3ED7020944C2A6B92BB9348B8F4F9655",
       "name": "Railgun",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_Railgun_Aeros",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "F17350B347AE9893D7A545AC8BE3FA87",
       "name": "Rattler",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_SMG_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "03CEDDBD4B1EFE7981C337AAE205A00D",
       "name": "Shock Disc",
-      "sglCategory": "equipment",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_Aeros_ShockGrenade",
-      "researchCategory": "Gear"
+      "category": "Gear"
     },
     {
       "id": "E50282264F031929F702A58A9C7DD74D",
       "name": "Slinger",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_SemiPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "756ED1084DF238171BB643B9F2975A79",
       "name": "Snare",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_BurstPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "EAFC0EB7484E50CA47273481AFC5F8B4",
       "name": "Splitstream",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_DualSMG_Aeros",
-      "researchCategory": "Power Weapons"
+      "category": "Power Weapons"
     },
     {
       "id": "9DFC96DE495035CC7EFDB6BADA9517C3",
       "name": "Sprinter",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_SMG_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "685DC5C44BC47EF37A291485B8FA9794",
       "name": "Sticky Grenade",
-      "sglCategory": "equipment",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_Sabrask_StickyGrenade",
-      "researchCategory": "Gear"
+      "category": "Gear"
     },
     {
       "id": "D323279C41971CE5E3942DB5A2B2901B",
       "name": "Stim Shot",
-      "sglCategory": "equipment",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_Aeros_StimShot",
-      "researchCategory": "Gear"
+      "category": "Gear"
     },
     {
       "id": "82E266D1442DFE08AB3503BCFD9C7427",
       "name": "Strata",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_LMG_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "03C5C8614ECE7FDBCB44D2ACE50E90C8",
       "name": "Synapse",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_AssaultRifle_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "16415BCE4C100DB0918CD5A08D534B55",
       "name": "Tempo",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_AssaultRifle_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "290D567844C212CFD969CA9CCA699219",
       "name": "Tetra",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_MER_BurstPistol_Base",
-      "researchCategory": "Secondary Weapons"
+      "category": "Secondary Weapons"
     },
     {
       "id": "7EC8FD884FD4A55B15C26B9E22DC7863",
       "name": "Trailblazer",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AssaultRifle_Sabrask",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "52D28DE2429671AB2DC3EC99135E1745",
       "name": "Velocity",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_AER_LMG_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     },
     {
       "id": "94DDE78B465E5444C7DC769C6AEE0E9D",
       "name": "Warden",
-      "sglCategory": "weapons",
-      "source": "sgl_catalog",
-      "upstreamOnly": false,
       "assetName": "ID_SBK_Carbine_Base",
-      "researchCategory": "Primary Weapons"
+      "category": "Primary Weapons"
     }
   ]
 }

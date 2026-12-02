@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "reviewedAt": "2026-12-01",
   "gameBuild": "3.1-643074",
   "status": "reflected_metadata_only",
-  "note": "Sanitized class metadata from bounded local discovery on 2026-11-28 through 2026-12-01. No instances, addresses, player values or FName indices retained. Lists include inherited members without declaring-owner attribution. Reflection proves metadata presence, not readable live values, complete class coverage, safe calls or statistic semantics.",
+  "note": "Reflected class metadata from bounded discovery on 2026-11-28 through 2026-12-01. No instances, addresses, player values or FName indices retained. Lists include inherited members without declaring-owner attribution. Reflection proves metadata presence, not readable live values, complete class coverage, safe calls or statistic semantics.",
   "discoveryImplementation": "https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/mods/SGLStatsPoC/Scripts/worker.lua",
   "classes": [
     {

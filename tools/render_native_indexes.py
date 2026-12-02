@@ -36,10 +36,10 @@ def render():
     bases = read('base-modes')['bases']
     outputs['base-modes.md'] = page('Base mode identifiers',
         f'{len(bases)} game-saved View All presets. These are variant assets, not '
-        '88 independent native game-mode classes. Source payloads retain the saved options; '
-        'only the custom name and formatting were normalized by SGL.', 'base-modes',
-        table(['Preset', 'SGL adapter ID', 'Native Variant', 'Payload'],
-              [(b['name'], '`'+b['id']+'`', '`'+b['variant']+'`',
+        '88 independent native game-mode classes. Source payloads retain the saved options '
+        'with normalized custom names and formatting.', 'base-modes',
+        table(['Preset', 'Native Variant', 'Example payload'],
+              [(b['name'], '`'+b['variant']+'`',
                 '[source]('+b['payloadSource']+')') for b in sorted(bases, key=lambda b:b['name'].casefold())]))
     fields = read('settings-audit')['fields']
     def bounds(f):
@@ -48,15 +48,15 @@ def render():
             return f"{ui['min']} to {ui['max']}"
         return 'Not established' if f['type'] in ('integer', 'number') else 'See type/choices'
     outputs['setting-mappings.md'] = page('Setting to native-property mappings',
-        f'{len(fields)} editor mappings, including mode-specific controls and extras. '
+        f'{len(fields)} native setting entries, including mode-specific controls and saved properties absent from some menus. '
         'The JSON also contains exact per-base Standard Rules/Tiebreaker visibility and '
         'hover/endpoint evidence. Menu endpoints are not engine limits. '
-        'Adapter choices are known editor values, not proof of a complete native enum. '
-        'Multiple labels can reference one property; IDs in this table belong to SGL. '
+        'Recorded value names are not proof of a complete native enum. '
+        'Multiple menu labels can reference one property. '
         'The separate [video reference](../settings/advanced-settings.md) is unchanged.', 'settings-audit',
-        table(['Category / label', 'SGL ID', 'Native option', 'Property', 'Shape', 'Observed menu endpoints'],
-              [(f.get('ui',{}).get('category','Unknown')+' / '+f.get('ui',{}).get('label',f['id']),
-                '`'+f['id']+'`', '`'+f['option']+'`', '`'+f['property']+'`',
+        table(['Category / label', 'Native option', 'Property', 'Shape', 'Observed menu endpoints'],
+              [(f.get('ui',{}).get('category','Unknown')+' / '+f.get('ui',{}).get('label',f['property']),
+                '`'+f['option']+'`', '`'+f['property']+'`',
                 f['type']+(' via defaultValue' if f['wrapped'] else ' direct'), bounds(f)) for f in fields]))
     options = read('game-options')['options']
     sections = []
@@ -84,26 +84,24 @@ def render():
         table(['Native type', 'Field metadata records', 'Function signatures'],
               [('`'+c['name']+'`',len(c['fields']),len(c['methods'])) for c in types['classes']])
         + '\n## Upstream engine layout profiles\n\n'
-        + 'These 25 profiles are configured upstream, not all independently verified in SGL. '
+        + 'These 25 profiles describe recorded engine layouts; not every offset has been independently verified. '
         'Offsets/sizes and their pinned source are in the JSON.\n\n'
         + table(['Type', 'Configured offsets/sizes'],[(c['name'],len(c['members'])) for c in types['engineLayouts']]))
     items = read('loadout-items')['items']
     outputs['loadout-items.md'] = page('Loadout item identifiers',
-        f'{len(items)} native asset IDs from the SGL catalog and upstream research. '
-        'SGL catalog membership is distinct from upstream-only research listings. '
+        f'{len(items)} native asset IDs from game-save and GUID research. '
         'Perk/powerup/other IDs are not verified for arbitrary starting slots; attachments remain undocumented. '
         'Naming differences such as Fists / Unarmed are retained. '
         'See [loadout structure](gamemodes-and-loadouts.md#starting-loadouts).', 'loadout-items',
-        table(['Name / asset', 'ID', 'Evidence'],
+        table(['Name / asset', 'ID', 'Category'],
               [(i.get('name',i.get('assetName','Unknown')) + (' / '+i['assetName'] if i.get('name') and i.get('assetName') else ''),
-                '`'+i['id']+'`', ('Upstream only: '+i.get('researchCategory','Unknown')) if i['upstreamOnly'] else 'SGL '+i['sglCategory']) for i in items]))
+                '`'+i['id']+'`', i['category']) for i in items]))
     stats = read('statistics')
     outputs['statistic-catalog.md'] = page('Statistic and tag catalog',
         'Native observations, experimental fields, derived results and unknowns are kept separate. '
-        'Publication status describes the reviewed SGL path, not intrinsic engine availability. '
         'See [interpretation and aggregation rules](statistics.md).', 'statistics',
-        table(['Statistic', 'Source', 'Evidence', 'Units / scope', 'Current publication'],
-              [(s.get('nativeName',s['label']),s['source'],s['status'],s['unit']+' / '+s['scope'],s['publication'])
+        table(['Statistic', 'Source', 'Evidence', 'Units / scope'],
+              [(s.get('nativeName',s['label']),s['source'],s['status'],s['unit']+' / '+s['scope'])
                for s in stats['statistics']])
         + '\n## Known medal award codes\n\n'
         + 'Known log/label codes, not an exhaustive game enum or verified definitions of award conditions. '

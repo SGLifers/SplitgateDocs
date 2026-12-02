@@ -2,15 +2,14 @@
 
 ## Build identity
 
-The current validated SGL upload profile is pinned to the Windows x64 `PortalWars2-Win64-Shipping.exe` for **3.1-643074 / PortalWars2-CL-643074**:
+The inspected executable is the Windows x64 `PortalWars2-Win64-Shipping.exe` for **3.1-643074 / PortalWars2-CL-643074**:
 
 ```text
 SHA-256 619E4753E2F68C721764A19AFE61B01DAEE723BEAA946EF94EC6BB4E0C7C5747
 ```
 
-See [StatisticsScoreboard.VerifiedGameBuild](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/StatisticsScoreboard.cs). This is a game executable hash, not an SGL release hash or UE4SS DLL hash. Different executables/updates require fresh verification, not removal of the build check.
+This is the game executable hash. Different executables require fresh layout verification. The engine is customized: [runtime research](https://github.com/Splitgate-Architects/Splitgate-Mods/blob/c425739a49f46d4d07dfe719ce6a729b12a854c9/docs/Mod-Development.md) identifies **UE 5.5.4**, while observed runtime version output identifies UE 5.5. Stock Unreal Engine layouts and calling conventions must not be assumed compatible.
 
-The upstream mod-development guide identifies the customized engine as **UE 5.5.4**; local runtime evidence identifies UE 5.5. Do not apply stock UE layout assumptions to this game. The stable SGL runtime dependency is pinned separately in [Mods.cs](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Mods.cs): UE4SS 4.0.0 plus a checked Splitgate bootstrap/patcher. The latest upstream source reviewed here is not automatically the same binary/configuration as that pinned dependency.
 
 ## Native object model
 
@@ -25,7 +24,7 @@ The upstream mod-development guide identifies the customized engine as **UE 5.5.
 | TArray | `GetArrayNum()` and `ForEach`, element `get()` | Validate count and pointer ownership. Arrays are not Lua tables. |
 | Reflected TMap | Supported `ForEach` with key/value wrappers | Prefer reflected iteration when available; native unreflected maps need independently validated layouts. |
 
-Relevant [UE4SS API source](https://github.com/Splitgate-Architects/RE-UE4SS/tree/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api) covers [UObject](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/uobject.md), [FName](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/fname.md), [TArray](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/tarray.md) and [TMap](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/tmap.md). The fork's API documentation does not certify every method against SGL's pinned binary.
+Relevant [UE4SS API source](https://github.com/Splitgate-Architects/RE-UE4SS/tree/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api) covers [UObject](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/uobject.md), [FName](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/fname.md), [TArray](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/tarray.md) and [TMap](https://github.com/Splitgate-Architects/RE-UE4SS/blob/682a75f103a61f4a5a8d396b9c2b43c8c1958c51/docs/lua-api/classes/tmap.md). API documentation alone does not certify every method against this game executable and runtime configuration.
 
 ## Bounded read examples
 
@@ -60,7 +59,7 @@ end)
 -- A failed read does not supply a zero or a final-match total.
 ```
 
-The 256-entry bound is illustrative. These examples are not complete collectors or a reason to invoke diagnostic commands on an active community match. The production [worker](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/mods/SGLStatsPoC/Scripts/worker.lua) additionally validates the active world, phase and response boundary. `pcall` catches Lua-level failures; it cannot guarantee recovery from native access violations.
+The 256-entry bound is illustrative. These examples illustrate bounded inspection rather than a complete data reader. The [world-selection example](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/mods/SGLStatsPoC/Scripts/worker.lua) additionally validates the active world, phase and response boundary. `pcall` catches Lua-level failures; it cannot guarantee recovery from native access violations.
 
 ## Customized layouts
 
@@ -78,12 +77,12 @@ Important configured offsets (hexadecimal):
 | FArrayProperty | ArrayFlags `0x78`; Inner `0x80` |
 | FMapProperty, size `0xA8` | KeyProp `0x78`; ValueProp `0x80`; MapLayout `0x88`; MapFlags `0xA0` |
 
-All 25 configured engine types and their offsets are included in [reflected-types.json](../../data/native/reflected-types.json). They are marked `upstream_configured`; that is weaker than reproducing every field with a live read. The pilot additionally verifies the particular object/map metadata it uses. `UEP_TotalSize` in the upstream configuration denotes a size, not a member location.
+All 25 configured engine types and their offsets are included in [reflected-types.json](../../data/native/reflected-types.json). They are marked `upstream_configured`; that is weaker than reproducing every field with a live read. The fields used by a raw-memory reader need independent metadata and identity checks. `UEP_TotalSize` in the upstream configuration denotes a size, not a member location.
 
 FName comparison indices and number components are runtime-specific. Resolve existing names with explicit `EFindName.FNAME_Find`, preserve the number when checking identity, and never publish indices as persistent identifiers. For raw memory, reject unrecognized executables/layout anchors rather than following guessed pointers. See [the experimental sparse-map reader](experimental-counters.md).
 
 ## Reflection inventory limits
 
-The [151-type inventory](reflected-types.md) comes from bounded discovery of game-native `/Script` classes/structs. It retains only class/type names, property metadata, selected offsets and function parameter metadata. Instance names/addresses, world addresses, runtime FName indices and player values were removed by an allowlist extraction.
+The [151-type inventory](reflected-types.md) records game-native `/Script` classes/structs found by bounded discovery. It retains only class/type names, property metadata, selected offsets and function parameter metadata. Instance names/addresses, world addresses, runtime FName indices and player values were removed by an allowlist extraction.
 
 The snapshot includes inherited members without proving each declaring owner, and some types were found in several passes. Empty field lists mean no captured fields, not proof that the type is empty. Not all UFunctions were enumerated. Blueprint assets and the rest of the engine/game SDK remain outside this inventory. A metadata-only field is not a verified final statistic.

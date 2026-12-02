@@ -1,6 +1,6 @@
 # Other native systems referenced by mods
 
-These read paths come from the reviewed [Splitgate-Mods source](https://github.com/Splitgate-Architects/Splitgate-Mods/tree/c425739a49f46d4d07dfe719ce6a729b12a854c9). They expand the research index beyond SGL's current extraction. **Upstream implementation is evidence of an attempted access path, not independent verification of every field, fallback or derived statistic.** SGL does not currently import these mods' local career totals.
+The [research source](https://github.com/Splitgate-Architects/Splitgate-Mods/tree/c425739a49f46d4d07dfe719ce6a729b12a854c9) identifies additional native reference paths. A source-code access is evidence of an attempted read, not independent verification of every field, fallback or statistic's meaning.
 
 ## World, controller and player state
 
@@ -13,7 +13,7 @@ These read paths come from the reviewed [Splitgate-Mods source](https://github.c
 | `GameState.PlayerArray` | Array of PlayerState references | Replicated roster, not a complete historical participant list. |
 | `PlayerState.PawnPrivate` | Current pawn reference | Can disappear/change at death, respawn and travel. |
 | `PlayerState.TeamID.TeamID` | Native team identifier | Do not treat the display grouping ordinal as this ID; special sentinel values need validation. |
-| `PlayerState.PlayerNamePrivate`, `PlayerId` | Name and session integer | Neither is a durable Discord identity. Upstream name-based keys are a policy, not native authentication. |
+| `PlayerState.PlayerNamePrivate`, `PlayerId` | Name and session integer | Neither establishes a durable authenticated player-account identity. |
 | `World.AuthorityGameMode` | Host/server game-mode reference | No valid reference on ordinary client worlds. |
 
 The core explicitly avoids treating `PlayerId` as stable across matches and avoids unsafe direct FUniqueNetIdRepl access. An object address is useful for same-runtime identity checks only. Platform/account identifiers, even if available elsewhere, should not be inferred from a native username.
@@ -56,17 +56,17 @@ Read an attribute's `BaseValue` and `CurrentValue` separately. These are current
 | Actor `PlayerState`, `Instigator`, `GetOwner()` | Possible actor-to-player reference chain | Identity if the chain is stale/ambiguous or another actor owns it |
 | Pawn `RepMoveWithCharacterState.TeleportMoveIndex` | Movement teleport-state changes | Cumulative portals walked through |
 
-BetterUI computes local headshots, streaks, multikills, paybacks and portal/flank classifications from transitions, time windows and fallbacks. It also derives assists from its tracked kills and replicated KillsAndAssists. **Those are mod calculations, not additional verified native counters.** A few seconds near a teleport is not equivalent to the game's medal rules. Do not merge these totals with log medals or publish them as SGL-verified data.
+Headshots, streaks, multikills, paybacks and portal/flank classifications calculated from sampled transitions and time windows are derived estimates, not additional verified native counters. An assist estimate from KillsAndAssists minus separately tracked kills requires matching scope and credit semantics. A few seconds near a teleport is not equivalent to the game's medal rules.
 
 ## Outcomes and MVP candidates
 
-The tracker reads `GameState.RoundOutcomes.Outcomes[]`, each entry's `Outcome`, then `Outcome.Winners[]` participants with `Player` and/or `TeamID.TeamID`. It also inspects `Outcome.Tag.TagName` and `GameState.CurrentExperienceBlock.TagName`. These are useful candidates for a future memory-only outcome reader; SGL's current authoritative result path remains the [log outcome parser](game-logs.md).
+Native outcome references include `GameState.RoundOutcomes.Outcomes[]`, each entry's `Outcome`, and `Outcome.Winners[]` participants with `Player` and/or `TeamID.TeamID`. Related tags are `Outcome.Tag.TagName` and `GameState.CurrentExperienceBlock.TagName`. Their lifecycle and relationship to complete match results need verification; the [log outcome blocks](game-logs.md) provide an independent source for comparison.
 
-`GF1047ScoreMVPComponent.MVPSelectedPlayerState`, found through `GetComponentByClass`, is a candidate native MVP selection reference. Its presence does not prove every mode awards an MVP or that the component persists through capture. No current SGL public MVP metric is established. Upstream fallbacks that compare player score, infer a draw from an empty winner list or default unavailable values to zero must not be imported as verified result rules.
+`GF1047ScoreMVPComponent.MVPSelectedPlayerState`, found through `GetComponentByClass`, is a candidate native MVP selection reference. Its presence does not prove every mode awards an MVP or that the component persists through postgame. Comparing player scores, treating an empty winner list as a draw or replacing unavailable values with zero does not independently establish the game's result.
 
 ## Lobby, chat and map models
 
-Upstream core and diagnostics inspect custom-lobby config/player view-models, `GameConfig`, `GameMapInfo`, authored-asset metadata and map lists. The narrower SGL [loaded-ID cross-check](scoreboards-and-memory.md#mode-and-map-metadata) is required before attributing a selected custom title to the loaded match.
+Custom-lobby view-models expose `GameConfig`, `GameMapInfo`, authored-asset metadata and map lists. Use the [loaded-ID cross-check](scoreboards-and-memory.md#mode-and-map-metadata) before attributing a selected title to the loaded match.
 
 The chat model supplies `ChatEntries[]`; entries expose `Message`, `SenderPlayerName` and `bSenderIsLocalPlayer` in the reviewed core. These are presentation/message observations. Chat text is not a trusted game event, username-based moderation is not account authentication, and the mods' shared-variable command bus is not a native match-statistics channel.
 
@@ -80,4 +80,4 @@ The chat model supplies `ChatEntries[]`; entries expose `Message`, `SenderPlayer
 
 The mod populates those surfaces from its **own `local_stats.json`**. Reading their displayed values with BetterUI enabled therefore does not recover an authoritative pre-shutdown career database. Legacy top-100 CSV/race archives and manual ranked submissions also remain separate datasets, not evidence that the current game exposes all of those totals through memory.
 
-The [reflection index](reflected-types.md) lists additional stat-definition, UI, scoreboard, scoring and bot-related types discovered by SGL. Those metadata-only entries are available for future inspection; unlisted types and unreflected native fields remain outside the current inventory.
+The [reflection index](reflected-types.md) lists additional stat-definition, UI, scoreboard, scoring and bot-related types. Metadata-only entries identify candidates for inspection; unlisted types and unreflected native fields remain outside the current inventory.
