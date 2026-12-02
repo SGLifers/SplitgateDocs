@@ -11,3 +11,7 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Reference validation artifacts
+__pycache__/
+*.py[cod]

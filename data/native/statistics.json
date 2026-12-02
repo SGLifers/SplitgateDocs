@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-01",
+  "gameBuild": "3.1-643074",
+  "note": "Native sources and application-derived metrics are separate. Compiled tags are definitions only. Experimental counters are not stable public statistics. No runtime FName indices or player values are retained.",
+  "sources": {
+    "currentCollector": "https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/StatisticsScoreboard.cs",
+    "logParser": "https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/StatisticsLog.cs",
+    "pilotReader": "https://github.com/SGLifers/SGL/blob/0301f3949ad94af1542c06e1bc12b8f195e974af/src/SGL.Core/StatisticsNativeCounters.cs",
+    "medalLabels": "https://github.com/SGLifers/SplitStatsWeb/blob/0d4bdfe78274509c44e1eb5812cace0628238ef7/assets/model.js",
+    "compiledTags": "Sanitized names from local read-only string inspection of the pinned executable; original binary not redistributed."
+  },
+  "statistics": [
+    {
+      "id": "combat.kills",
+      "label": "Kills",
+      "source": "postgame_scoreboard",
+      "status": "validated_extraction",
+      "unit": "count",
+      "scope": "Displayed postgame row in a validated supported layout",
+      "publication": "current",
+      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout."
+    },
+    {
+      "id": "combat.deaths",
+      "label": "Deaths",
+      "source": "postgame_scoreboard",
+      "status": "validated_extraction",
+      "unit": "count",
+      "scope": "Displayed postgame row in a validated supported layout",
+      "publication": "current",
+      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout."
+    },
+    {
+      "id": "combat.damage",
+      "label": "Damage",
+      "source": "postgame_scoreboard",
+      "status": "validated_extraction",
+      "unit": "points",
+      "scope": "Displayed postgame row in a validated supported layout",
+      "publication": "current",
+      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout."
+    },
+    {
+      "id": "experience.xp",
+      "label": "XP",
+      "source": "postgame_scoreboard",
+      "status": "validated_extraction",
+      "unit": "points",
+      "scope": "Displayed postgame row in a validated supported layout",
+      "publication": "current",
+      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout."
+    },
+    {
+      "id": "objective.hill_time",
+      "label": "Hill Time",
+      "source": "postgame_scoreboard",
+      "status": "validated_extraction",
+      "unit": "seconds",
+      "scope": "King of the Hill displayed postgame row",
+      "publication": "current",
+      "notes": "An observed value was verified against 17 seconds; no arbitrary timer conversion."
+    },
+    {
+      "id": "objective.captures",
+      "label": "Captures",
+      "source": "postgame_scoreboard",
+      "status": "validated_extraction",
+      "unit": "count",
+      "scope": "Domination, Multi-team Domination, Multi-team Hotzone",
+      "publication": "current",
+      "notes": "Mode-scoped column mapping. Do not assume Splitball uses the same semantics/projection."
+    },
+    {
+      "id": "displayed.score",
+      "label": "Score column",
+      "source": "postgame_scoreboard",
+      "status": "observed_value",
+      "unit": "mode_specific_points",
+      "scope": "Layouts including FFA OITC and Gun Game",
+      "publication": "evidence_only",
+      "notes": "Retained as a displayed cell. Reviewed native-label cloud projection does not map Score; generic API scoreboard.score support is separate."
+    },
+    {
+      "id": "medals.events",
+      "label": "Medal events",
+      "source": "game_log",
+      "status": "validated_extraction",
+      "unit": "event_count",
+      "scope": "Per recipient/per match; only unique name attribution",
+      "publication": "current",
+      "notes": "Keep native MD_* code and source position; do not conflate gameplay-stat medal tags with award IDs."
+    },
+    {
+      "id": "results.rounds",
+      "label": "Round results",
+      "source": "game_log",
+      "status": "validated_extraction",
+      "unit": "mode_specific_score",
+      "scope": "Authoritative completed outcomes in the observed match",
+      "publication": "current",
+      "notes": "Tag/reason/winners/ordered scores; not a per-player combat-stat source."
+    },
+    {
+      "id": "results.match",
+      "label": "Overall result",
+      "source": "derived",
+      "status": "derived",
+      "unit": "mode_specific_score",
+      "scope": "Supported mode aggregation from explicit round outcomes",
+      "publication": "current",
+      "notes": "Takedown uses round wins. Scoreboard team IDs link Team_N to names; group order does not."
+    },
+    {
+      "id": "matches",
+      "label": "Matches played",
+      "source": "derived",
+      "status": "derived",
+      "unit": "count",
+      "scope": "Completed eligible observation participation",
+      "publication": "current",
+      "notes": "Not a native career total. Enrichments replace prior contributions, not a second match."
+    },
+    {
+      "id": "royale.wins",
+      "label": "Royale Wins",
+      "source": "derived",
+      "status": "derived",
+      "unit": "count",
+      "scope": "One explicit final Hangman winner plus native game-team IDs",
+      "publication": "current",
+      "notes": "Winner team must occur in roster; eligible members 1, known other teams 0; missing IDs/ambiguous evidence unknown. Not Top 3/Top 5."
+    },
+    {
+      "id": "diagnostic.death_events",
+      "label": "Logged death events",
+      "source": "game_log",
+      "status": "observed_event",
+      "unit": "event_count",
+      "scope": "Raw health-component messages; legacy diagnostic path",
+      "publication": "not_projected",
+      "notes": "No verified named kills/deaths/assists; current SGL does not project this diagnostic as a player metric."
+    },
+    {
+      "id": "native.Assists",
+      "label": "Assists",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.Assists"
+    },
+    {
+      "id": "native.ShotsFired",
+      "label": "ShotsFired",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.ShotsFired"
+    },
+    {
+      "id": "native.Hits",
+      "label": "Hits",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.Hits"
+    },
+    {
+      "id": "native.PrecisionHits",
+      "label": "PrecisionHits",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.PrecisionHits"
+    },
+    {
+      "id": "native.Reloads",
+      "label": "Reloads",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.Reloads"
+    },
+    {
+      "id": "native.PortalsFired",
+      "label": "PortalsFired",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.PortalsFired"
+    },
+    {
+      "id": "native.PortalsPlaced",
+      "label": "PortalsPlaced",
+      "source": "full_native_stat_store",
+      "status": "experimental",
+      "unit": "candidate_count",
+      "scope": "Unverified native context dimensions",
+      "publication": "local_pilot_only",
+      "notes": "Tag exists; reader/interpretation still needs controlled gameplay verification. Preserve separate contexts, missing values and reset uncertainty.",
+      "nativeName": "GameStats.Player.PortalsPlaced"
+    },
+    {
+      "id": "native.Damage",
+      "label": "Damage",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.Damage"
+    },
+    {
+      "id": "native.Deaths",
+      "label": "Deaths",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.Deaths"
+    },
+    {
+      "id": "native.Kills",
+      "label": "Kills",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.Kills"
+    },
+    {
+      "id": "native.KillsAndAssists",
+      "label": "KillsAndAssists",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.KillsAndAssists"
+    },
+    {
+      "id": "native.Score",
+      "label": "Score",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.Score"
+    },
+    {
+      "id": "native.MedalsAwarded",
+      "label": "MedalsAwarded",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.MedalsAwarded"
+    },
+    {
+      "id": "inventory.items_picked_up",
+      "label": "Items picked up",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "No exact native tag/value mapping established by the retained evidence; do not invent a GameStats.Player tag from this label."
+    },
+    {
+      "id": "native.QuickSwapKills",
+      "label": "QuickSwapKills",
+      "source": "native_stat_research",
+      "status": "observed_native_name",
+      "unit": "unverified",
+      "scope": "Contextual native store/name discovery",
+      "publication": "not_projected",
+      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "nativeName": "GameStats.Player.QuickSwapKills"
+    },
+    {
+      "id": "native.HangmanSequencesSurvived",
+      "label": "HangmanSequencesSurvived",
+      "source": "executable_string",
+      "status": "definition_only",
+      "unit": "unverified",
+      "scope": "Compiled game-stat definition",
+      "publication": "not_projected",
+      "notes": "Definition name found in the pinned executable; no verified per-player match values or Royale win equivalence.",
+      "nativeName": "GameStats.Player.HangmanSequencesSurvived"
+    },
+    {
+      "id": "native.HangmanClosingSequencesSurvived",
+      "label": "HangmanClosingSequencesSurvived",
+      "source": "executable_string",
+      "status": "definition_only",
+      "unit": "unverified",
+      "scope": "Compiled game-stat definition",
+      "publication": "not_projected",
+      "notes": "Definition name found in the pinned executable; no verified per-player match values or Royale win equivalence.",
+      "nativeName": "GameStats.Player.HangmanClosingSequencesSurvived"
+    },
+    {
+      "id": "native.HangmanTeamSequencesSurvived",
+      "label": "HangmanTeamSequencesSurvived",
+      "source": "executable_string",
+      "status": "definition_only",
+      "unit": "unverified",
+      "scope": "Compiled game-stat definition",
+      "publication": "not_projected",
+      "notes": "Definition name found in the pinned executable; no verified per-player match values or Royale win equivalence.",
+      "nativeName": "GameStats.Player.HangmanTeamSequencesSurvived"
+    },
+    {
+      "id": "native.HangmanTeamClosingSequencesSurvived",
+      "label": "HangmanTeamClosingSequencesSurvived",
+      "source": "executable_string",
+      "status": "definition_only",
+      "unit": "unverified",
+      "scope": "Compiled game-stat definition",
+      "publication": "not_projected",
+      "notes": "Definition name found in the pinned executable; no verified per-player match values or Royale win equivalence.",
+      "nativeName": "GameStats.Player.HangmanTeamClosingSequencesSurvived"
+    },
+    {
+      "id": "portals.walked_through",
+      "label": "Portals walked through",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "No verified cumulative counter; last-teleport time and teleport movement index are different evidence."
+    },
+    {
+      "id": "combat.accuracy",
+      "label": "Accuracy",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "Cannot derive until shots/hits contexts and units agree; zero denominator and unknown counts require explicit handling."
+    },
+    {
+      "id": "combat.precision_kills",
+      "label": "Precision/headshot kills",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "PrecisionHits candidate, hit bone heuristics and medal award codes are distinct; no verified general final counter."
+    },
+    {
+      "id": "royale.placement",
+      "label": "Exact Royale placement",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "Top 3/Top 5 medals establish thresholds only; row/XP order is not exact placement."
+    },
+    {
+      "id": "combat.revives",
+      "label": "Revives",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "No verified current log or final-scoreboard counter."
+    },
+    {
+      "id": "matches.mvps",
+      "label": "MVPs",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "Upstream MVPSelectedPlayerState is a candidate reference, not yet verified SGL extraction."
+    },
+    {
+      "id": "combat.teabags",
+      "label": "Teabags",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "Historical leaderboard availability does not establish a live native metric."
+    },
+    {
+      "id": "career.ranks_races",
+      "label": "Career/rank/race totals",
+      "source": "research_gap",
+      "status": "unknown",
+      "unit": "unverified",
+      "scope": "Unestablished",
+      "publication": "unavailable",
+      "notes": "Pre-P2P snapshots/manual ranked input are external datasets, not a verified memory/log extraction."
+    }
+  ],
+  "medalCodes": [
+    {
+      "code": "MD_AvengerKill",
+      "label": "Avenger",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_CapturePoints_Capture",
+      "label": "Point Capture",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_ComebackKill",
+      "label": "Comeback Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Defender",
+      "label": "Defender",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_FirstBlood",
+      "label": "First Blood",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_GraveKill",
+      "label": "Grave Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Hangman_HazardKill",
+      "label": "Hazard Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Hangman_Top3",
+      "label": "Top 3 (Arena Royale)",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Hangman_Top5",
+      "label": "Top 5 (Arena Royale)",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_KillStreak_EndStreak",
+      "label": "Ended Killstreak",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Killstreak_10",
+      "label": "10 Killstreak",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Killstreak_15",
+      "label": "15 Killstreak",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Killstreak_5",
+      "label": "5 Killstreak",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_LongDistanceKill",
+      "label": "Long Distance Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_LowHealthKill",
+      "label": "Low Health Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Multikill_2",
+      "label": "2x Multikill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Multikill_3",
+      "label": "3x Multikill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Multikill_4",
+      "label": "4x Multikill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Multikill_5",
+      "label": "5x Multikill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_PortalFlankKill",
+      "label": "Portal Flank Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_RevengeKill",
+      "label": "Revenge",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_SavedAlly",
+      "label": "Saved Ally",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_SuicideKill",
+      "label": "Suicide Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_Takedown_TeamWipe",
+      "label": "Team Wipe (Takedown)",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    },
+    {
+      "code": "MD_ThroughPortalKill",
+      "label": "Through Portal Kill",
+      "status": "known_code_or_label",
+      "semantics": "Native award code; label is presentation metadata, not a complete condition definition."
+    }
+  ],
+  "compiledGameplayStatTags": [
+    "GameStats.Medal.AssistKill",
+    "GameStats.Medal.AvengerKill",
+    "GameStats.Medal.CapturePoint.Captured",
+    "GameStats.Medal.CapturePoint.GroupCaptured",
+    "GameStats.Medal.CapturePoint.Kill",
+    "GameStats.Medal.CapturePoint.Wipe",
+    "GameStats.Medal.ComebackKill",
+    "GameStats.Medal.FirstBlood",
+    "GameStats.Medal.GraveKill",
+    "GameStats.Medal.LastStandingKill",
+    "GameStats.Medal.LongDistanceKill",
+    "GameStats.Medal.LowHealthKill",
+    "GameStats.Medal.Match.Finished",
+    "GameStats.Medal.Match.Win",
+    "GameStats.Medal.OneHitKill",
+    "GameStats.Medal.PortalFlankKill",
+    "GameStats.Medal.PortalSuicideKill",
+    "GameStats.Medal.PrecisionKill",
+    "GameStats.Medal.RevengeKill",
+    "GameStats.Medal.SavedAlly",
+    "GameStats.Medal.SuicideKill",
+    "GameStats.Medal.TeamWipe",
+    "GameStats.Medal.ThroughPortalKill",
+    "GameStats.Medal.TopScoreKill",
+    "GameStats.Player.HangmanClosingSequencesSurvived",
+    "GameStats.Player.HangmanSequencesSurvived",
+    "GameStats.Player.HangmanTeamClosingSequencesSurvived",
+    "GameStats.Player.HangmanTeamSequencesSurvived",
+    "GameStats.Player.PortalsFired",
+    "GameStats.Player.PortalsPlaced",
+    "GameStats.Player.Reloads",
+    "GameStats.Player.ShotsFired"
+  ],
+  "researchGameplayStatTagNames": [
+    "GameStats.Medal.AssistKill",
+    "GameStats.Medal.AvengerKill",
+    "GameStats.Medal.CapturePoint.Captured",
+    "GameStats.Medal.CapturePoint.GroupCaptured",
+    "GameStats.Medal.CapturePoint.Kill",
+    "GameStats.Medal.CapturePoint.Wipe",
+    "GameStats.Medal.ComebackKill",
+    "GameStats.Medal.FirstBlood",
+    "GameStats.Medal.GraveKill",
+    "GameStats.Medal.LastStandingKill",
+    "GameStats.Medal.LongDistanceKill",
+    "GameStats.Medal.LowHealthKill",
+    "GameStats.Medal.Match.Finished",
+    "GameStats.Medal.Match.Win",
+    "GameStats.Medal.Multikill.2",
+    "GameStats.Medal.Multikill.3",
+    "GameStats.Medal.OneHitKill",
+    "GameStats.Medal.PortalFlankKill",
+    "GameStats.Medal.PortalSuicideKill",
+    "GameStats.Medal.PrecisionKill",
+    "GameStats.Medal.RevengeKill",
+    "GameStats.Medal.SavedAlly",
+    "GameStats.Medal.SuicideKill",
+    "GameStats.Medal.TeamWipe",
+    "GameStats.Medal.ThroughPortalKill",
+    "GameStats.Medal.TopScoreKill",
+    "GameStats.Player.Assists",
+    "GameStats.Player.Damage",
+    "GameStats.Player.Deaths",
+    "GameStats.Player.HangmanClosingSequencesSurvived",
+    "GameStats.Player.HangmanSequencesSurvived",
+    "GameStats.Player.HangmanTeamClosingSequencesSurvived",
+    "GameStats.Player.HangmanTeamSequencesSurvived",
+    "GameStats.Player.Hits",
+    "GameStats.Player.Kills",
+    "GameStats.Player.KillsAndAssists",
+    "GameStats.Player.MedalsAwarded",
+    "GameStats.Player.PortalsFired",
+    "GameStats.Player.PortalsPlaced",
+    "GameStats.Player.PrecisionHits",
+    "GameStats.Player.QuickSwapKills",
+    "GameStats.Player.Reloads",
+    "GameStats.Player.Score",
+    "GameStats.Player.ShotsFired"
+  ],
+  "researchTagNote": "Union of named tags in retained read-only research outputs, including compiled strings and runtime name discovery. Existence of a name is not proof of a readable value or final-stat semantics. Runtime indices/values removed."
+}

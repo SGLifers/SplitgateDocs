@@ -1,0 +1,27 @@
+name: Native reference
+on:
+  push:
+    paths:
+      - README.md
+      - docs/native/**
+      - data/native/**
+      - tools/**
+      - .github/workflows/native-reference.yml
+  pull_request:
+    paths:
+      - README.md
+      - docs/native/**
+      - data/native/**
+      - tools/**
+      - .github/workflows/native-reference.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python tools/validate_native_reference.py
