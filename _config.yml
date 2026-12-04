@@ -19,6 +19,11 @@ relative_links:
 titles_from_headings:
   enabled: true
   strip_title: false
+include:
+  - README.md
+  - docs/native/README.md
+  - data/native/README.md
+  - assets/advanced-settings/README.md
 defaults:
   - scope:
       path: ""
