@@ -1,0 +1,52 @@
+- title: Start here
+  pages:
+    - title: Overview
+      url: /
+    - title: About & contributing
+      url: /about/
+- title: Settings & game modes
+  pages:
+    - title: Advanced settings
+      url: /docs/settings/advanced-settings.html
+    - title: Setting mappings
+      url: /docs/native/setting-mappings.html
+    - title: Base modes
+      url: /docs/native/base-modes.html
+    - title: Modes & loadouts
+      url: /docs/native/gamemodes-and-loadouts.html
+    - title: Loadout items
+      url: /docs/native/loadout-items.html
+    - title: Serialized options
+      url: /docs/native/game-options.html
+- title: Match statistics
+  pages:
+    - title: Statistics & verification
+      url: /docs/native/statistics.html
+    - title: Statistic & medal catalog
+      url: /docs/native/statistic-catalog.html
+    - title: Game logs
+      url: /docs/native/game-logs.html
+    - title: Postgame memory
+      url: /docs/native/scoreboards-and-memory.html
+    - title: Native stat stores
+      url: /docs/native/experimental-counters.html
+- title: Maps & native structures
+  pages:
+    - title: Saves & maps
+      url: /docs/native/cloud-saves-and-maps.html
+    - title: Runtime & reflection
+      url: /docs/native/runtime-and-reflection.html
+    - title: Reflected types
+      url: /docs/native/reflected-types.html
+    - title: Other native systems
+      url: /docs/native/other-native-systems.html
+- title: Sources & data
+  pages:
+    - title: Native reference index
+      url: /docs/native/
+    - title: Evidence & open questions
+      url: /docs/native/sources-and-gaps.html
+    - title: Structured datasets
+      url: /data/native/
+    - title: Settings video frames
+      url: /assets/advanced-settings/

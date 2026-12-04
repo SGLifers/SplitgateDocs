@@ -1,0 +1,37 @@
+---
+layout: docs
+title: Splitgate documentation
+description: References for Splitgate settings, game modes, match statistics, maps, and native structures.
+---
+<div class="home-intro">
+  <p class="eyebrow">Community reference</p>
+  <h1>Splitgate documentation</h1>
+  <p>Settings, game modes, match statistics, maps, and native game structures.</p>
+</div>
+<div class="topic-grid">
+  <a class="topic-card" href="{{ '/docs/settings/advanced-settings.html' | relative_url }}">
+    <span class="topic-label">Configure</span><h2>Settings & game modes</h2>
+    <p>Advanced settings, demonstrated limits, saved presets, and loadout identifiers.</p>
+  </a>
+  <a class="topic-card" href="{{ '/docs/native/statistics.html' | relative_url }}">
+    <span class="topic-label">Measure</span><h2>Match statistics</h2>
+    <p>Verified counters, scoreboard fields, medal events, and planned read paths.</p>
+  </a>
+  <a class="topic-card" href="{{ '/docs/native/cloud-saves-and-maps.html' | relative_url }}">
+    <span class="topic-label">Inspect</span><h2>Maps & saved content</h2>
+    <p>Archive formats, loaded map identity, custom titles, and revision metadata.</p>
+  </a>
+  <a class="topic-card" href="{{ '/docs/native/runtime-and-reflection.html' | relative_url }}">
+    <span class="topic-label">Read</span><h2>Native structures</h2>
+    <p>Runtime inspection, reflected types, native stat stores, and evidence limits.</p>
+  </a>
+</div>
+<h2 id="using-this-reference">Using this reference</h2>
+<p>Observed game values, controlled verification, experimental reads, and unknowns are labeled separately. A native name alone does not establish a usable statistic. Check each page's build, source, and verification limits.</p>
+<div class="reference-links">
+  <a href="{{ '/docs/native/statistic-catalog.html' | relative_url }}">Statistic & medal catalog</a>
+  <a href="{{ '/data/native/' | relative_url }}">Structured JSON datasets</a>
+  <a href="{{ '/docs/native/sources-and-gaps.html' | relative_url }}">Evidence & open questions</a>
+</div>
+<h2 id="contributing">Contributing</h2>
+<p>Pages are generated from the Markdown and datasets in the <a href="{{ site.repository_url }}">documentation repository</a>. Corrections should include the game build, native field or label, source evidence, and verification method. <a href="{{ '/about/#contributing' | relative_url }}">Contribution guidance</a>.</p>

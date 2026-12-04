@@ -1,0 +1,52 @@
+title: SplitgateDocs
+description: Splitgate settings, match statistics, maps, and native game data.
+url: https://sglifers.github.io
+baseurl: /SplitgateDocs
+repository_url: https://github.com/SGLifers/SplitgateDocs
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+readme_index:
+  enabled: false
+relative_links:
+  enabled: true
+  collections: false
+titles_from_headings:
+  enabled: true
+  strip_title: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: docs
+  - scope:
+      path: README.md
+    values:
+      permalink: /about/
+  - scope:
+      path: docs/native/README.md
+    values:
+      permalink: /docs/native/
+  - scope:
+      path: data/native/README.md
+    values:
+      permalink: /data/native/
+  - scope:
+      path: assets/advanced-settings/README.md
+    values:
+      permalink: /assets/advanced-settings/
+exclude:
+  - tools
+  - .github
+  - .gitignore
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - __pycache__
+  - CONTRIBUTING.md
+  - SITE.md

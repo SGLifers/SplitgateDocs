@@ -4,6 +4,7 @@ Community documentation for Splitgate, maintained by SGLifers. This repository i
 
 ## Documentation
 
+- **[Browse the documentation site](https://sglifers.github.io/SplitgateDocs/)** — organized navigation and readable references, generated from this repository.
 - [Native game data reference](docs/native/README.md) — logs, postgame memory, statistics, saved modes, loadouts, map archives and read methods, with verified and experimental evidence kept separate.
 - [Individual-match statistics](docs/native/statistics.md) — verified reads, experimental and planned counters, medal events, match outcomes and known gaps.
 - [Native evidence and open questions](docs/native/sources-and-gaps.md) — source references, verification limits and remaining questions about game data.
@@ -22,5 +23,7 @@ The reference records what was shown in that build. Selected values are not assu
 ## Contributing
 
 Corrections and additional documentation are welcome. Include the game build, native field path/type, supporting source and verification method where possible. Keep observed behavior separate from assumptions and derived metrics, preserve unknowns, and update both the reference and JSON when changing the advanced settings extraction. For native inventory changes, update the dataset, regenerate the tables and run `python tools/validate_native_reference.py`. Remove personal information, account identifiers, local file paths, and credentials from contributions and supporting media.
+
+The website publishes automatically from `main` after validation. [Site maintenance](https://github.com/SGLifers/SplitgateDocs/blob/main/SITE.md) describes navigation, layout and deployment.
 
 This is an unofficial community project and is not affiliated with or endorsed by the game's developers or publishers.
