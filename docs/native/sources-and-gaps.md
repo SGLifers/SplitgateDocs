@@ -1,6 +1,6 @@
 # Evidence and open questions
 
-Reviewed **December 1, 2026**, primarily for Windows x64 game build **3.1-643074**. This reference separates observed game values, reflected metadata, compiled definitions and unverified interpretations.
+Reviewed **December 1, 2026**, with individual-match statistics updated **December 4, 2026**, primarily for Windows x64 game build **3.1-643074**. This reference separates observed game values, reflected metadata, compiled definitions and unverified interpretations.
 
 ## Evidence sources
 
@@ -8,6 +8,8 @@ Reviewed **December 1, 2026**, primarily for Windows x64 game build **3.1-643074
 | --- | --- | --- |
 | Log record grammar and lifecycle | [Parser example](https://github.com/SGLifers/SGL/blob/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/StatisticsLog.cs), [additional log reference](https://github.com/SGLifers/SplitStats/blob/3ead7628fd070d10dc2b64f14e451956434f6e65/LOG_DATA.md) | A parser's constraints and clock assumptions are not native engine guarantees. |
 | Postgame scoreboard, mode labels, custom titles and arena zones | [Memory read examples](https://github.com/SGLifers/SGL/tree/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/mods/SGLStatsPoC/Scripts) | Values depend on current world, authority, phase and loaded layout. |
+| Seven contextual native counters | [Controlled/observational verification record](https://github.com/SGLifers/SGL/blob/d7f55d7b3fdbd270a8542a202d4c74c3d4f09e1f/docs/native-counter-pilot.md), [bounded read](https://github.com/SGLifers/SGL/blob/d7f55d7b3fdbd270a8542a202d4c74c3d4f09e1f/src/SGL.Core/StatisticsNativeCounters.cs) | Six counters matched controlled actions; assists had positive bot values without independently counted assist events. Other weapons and every round/life reset remain unverified. |
+| Arena Royale native context | [Named-context interpretation](https://github.com/SGLifers/SGL/blob/1be342c540fa5f97362b28345080732c40f6cf25/src/SGL.Core/StatisticsNativeProjection.cs) | Biome preservation has saved-capture checks; fresh automatic end-to-end gameplay validation is pending. |
 | Saved presets and native options | [Saved payload examples](https://github.com/SGLifers/SGL/tree/00740a9017b0e81b5562d3c4de7d48ce0bf0944c/src/SGL.Core/Data/Bases) | Selected saved values are not necessarily defaults, UI endpoints or proven runtime limits. |
 | Archive headers, members and item IDs | [File-format and GUID research](https://github.com/Splitgate-Architects/Splitgate-Research/tree/88e1d7b9160ba76834bf9757730bbe0d68a1258c) | World/prefab internals and attachment mappings remain incomplete. |
 | Imported map revisions | [Revision-format reference](https://github.com/Splitgate-Architects/Splitgate-MapLoader/blob/5824e4911868b4540c94511f858bf3d436e55415/EDITING-IMPORTED-MAPS.md) | Imported originals and game-created edits can share one logical FileId. |
@@ -40,9 +42,10 @@ The inventory is not a complete SDK. Some lists include inherited fields without
 
 ## Open questions
 
-- Units, reset scopes and gameplay definitions for assists, shots, hits, precision hits, reloads, portals fired and portals placed.
+- Broader weapon, round/life-reset and mode coverage for the seven initially verified counters. Controlled Cadence and successful-portal trials no longer remain unverified; assist event-by-event validation is still limited.
+- A verified native-kills fallback for Gun Game when the final scoreboard omits or loses kills. A local research reader exists but has no fresh-match verification; it is not a proven recovery mechanism.
 - A cumulative portal-traversal source. The attempted native teleport hook caused repeatable access violations and is not a verified read method.
-- Exact Royale placement, revives, MVP semantics and native definition-only counters.
+- Exact Royale placement, revives, chests looted, general portal kills, teabags, MVP semantics, active gameplay duration and native definition-only counters. See the [complete planned match-source inventory](statistic-catalog.md#match-source-inventory).
 - Splitball objective-column semantics, uninspected scoreboard layouts and localization differences.
 - Custom-map identification when imported FileIds/SaveIds are names rather than UUIDs.
 - Game log timezone and authoritative relationships among match start/end times, native timers and capture time.

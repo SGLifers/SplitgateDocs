@@ -1,59 +1,104 @@
-# Game statistics
+# Individual-match statistics
 
-Statistics appear in several forms: log events, displayed postgame cells, contextual native counters and results derived from outcomes. Similar names across these sources do not establish identical meaning or reset scope.
+Reviewed **December 4, 2026**, for Windows x64 build **3.1-643074**. This reference describes one match: displayed postgame cells, log events, contextual native counters, round results and final outcome evidence. Career totals, historical leaderboard snapshots, ranked/race datasets and calculated ratios are outside its scope.
 
-The [catalog](statistic-catalog.md) / [JSON](../../data/native/statistics.json) contains 40 statistic/result/research entries, 25 known medal award codes/labels and 32 compiled gameplay-stat tag strings. The overlapping research inventory contains 44 gameplay-stat names. These are evidence inventories, not counts of independently verified counters.
+The [catalog](statistic-catalog.md) / [JSON](../../data/native/statistics.json) contains **42 match-source/research entries**, **33 known medal codes** and **32 compiled gameplay-stat tag strings**. An overlapping inventory retains **44 named gameplay-stat tags**. Alternative representations of the same statistic are listed separately; these are not counts of independent verified counters. Planned match statistics remain listed even when no working read exists.
+
+## Evidence and read status
+
+Evidence describes what was verified; read status describes whether an example collection path exists. Neither establishes exhaustive mode coverage.
+
+| Read status | Meaning |
+| --- | --- |
+| `implemented` | A bounded read exists for the documented match scope, subject to its verification limits. |
+| `raw_only` | A raw value/event can be captured, but its normalized statistic or safe player attribution is incomplete. |
+| `experimental` | A research reader exists; controlled gameplay verification is incomplete. |
+| `not_implemented` | No verified match read is implemented. A tag or UI label is not a numeric value. |
+| `blocked` | An attempted method failed stability/verification checks and is disabled. |
+
+`controlled_verification` records counted gameplay actions matching native values. `observed_native_value` establishes a readable value without independently counting each event. `observed_native_name` and `definition_only` establish names, not usable match counts. These distinctions appear separately in the generated catalog.
 
 ## Displayed and logged values
 
-| Statistic | Native source | Units and interpretation |
+| Statistic | Native source | Read status and interpretation |
 | --- | --- | --- |
-| XP | Postgame `XP` cell | Displayed integer points; not a lifetime career total. |
-| Kills | Postgame `Kills` cell | Integer count where the layout exposes it. The inspected Gun Game layout does not. |
-| Deaths | Postgame `Deaths` cell | Integer count; not inferred from unnamed health/death log messages. |
-| Damage | Postgame `Damage` cell | Displayed integer points. Contextual native damage doubles are a separate representation. |
-| Hill Time | Postgame `Hill Time` cell | Integer seconds verified for King of the Hill against a displayed value of 17 seconds. Team outcome points/time and individual hill time are different values. |
-| Captures | Postgame `Captures` cell | Observed for Domination, Multi-team Domination and Multi-team Hotzone. Interpret other modes independently. |
-| Score | Postgame `Score` cell on some layouts | Mode-specific points. Do not assume equivalence with kills, outcome scores or every native field named Score. |
-| Medals | `LogGF1047Medal: Awarding <MD_code> to <name>` | An observed award event with recipient-name evidence. |
-| Round results | `SetExperienceOutcome` blocks | Outcome tags, reasons, winner labels and ordered mode-specific scores. These are not named player combat totals. |
+| XP | Postgame `XP` cell | Implemented; displayed integer points. |
+| Kills | Postgame `Kills` cell | Implemented where present. Gun Game can omit the column or show an unreliable final value; no verified native fallback is established. |
+| Deaths | Postgame `Deaths` cell | Implemented; not inferred from unnamed health-component events. |
+| Damage | Postgame `Damage` cell | Implemented; displayed integer points. Native-store damage is a separate representation. |
+| Hill Time | Postgame `Hill Time` cell | Implemented for observed King of the Hill layouts; seconds confirmed against a 17-second trial. Team scores and individual hill time are different values. |
+| Captures | Postgame `Captures` cell | Implemented for observed Domination, Multi-team Domination and Multi-team Hotzone layouts. Splitball semantics remain unverified. |
+| Score | Postgame `Score` cell on some layouts | Raw-only; mode-specific points. Do not equate it with kills, outcome scores or every field named Score. |
+| Medal awards | `LogGF1047Medal: Awarding <MD_code> to <name>` | Implemented; retain native code, recipient evidence and source position. |
+| Round results | `SetExperienceOutcome` blocks | Implemented; outcome tags, reasons, winner labels and ordered mode-specific scores. |
+| Logged health/death events | Health-component messages | Raw-only diagnostic occurrences, without verified general killer/victim attribution. |
 
-Read cells with their unique displayed labels from [scoreboard memory](scoreboards-and-memory.md). Read outcomes and medal records using the exact [log grammar](game-logs.md). A position that means Kills in one mode can mean something else in another.
-
-## Derived results
-
-**Matches played** can be calculated from distinct finished matches and participation evidence. A pregame transition, a joined lobby or repeated reading of the same match is not another completed match. No complete native career match counter is established by this evidence.
-
-**Overall score and winner** depend on the game rules and explicit outcomes. Takedown uses round wins; summing raw round points or taking only the final round's winner is insufficient. The native `TeamID.TeamID` joins a `Team_N` outcome label to team/player rows. Display order, color and highest XP do not identify the winner. FFA outcomes require unambiguous player evidence rather than invented team membership.
-
-**Royale wins** can be derived for a single-outcome Arena Royale match when the Hangman experience, final winner outcome and native roster agree. Observed evidence uses `Experience.Outcome.Winner`, `Experience.OutcomeReason.Takedown.TeamWipe` and a `Team_N` winner. Match N to the actual native team ID, not a grouping ordinal. A known member of that winning team has a win; missing or ambiguous team/outcome evidence leaves the result unknown. Top 3/Top 5 medals are threshold awards and do not prove first place.
+Read cells with their unique displayed labels from [scoreboard memory](scoreboards-and-memory.md). Read outcomes and medals using the exact [log grammar](game-logs.md). Column position alone does not identify a statistic.
 
 ## Contextual native counters
 
-The full native stat store includes names associated with **Assists, ShotsFired, Hits, PrecisionHits, Reloads, PortalsFired and PortalsPlaced**. Their reset scopes and detailed gameplay semantics still need controlled verification. Related names include Damage, Deaths, Kills, KillsAndAssists, Score, MedalsAwarded and QuickSwapKills. Native values with these names are not automatically equivalent to final displayed totals.
+The host's full native stat store has an implemented read path for **Assists, ShotsFired, Hits, PrecisionHits, Reloads, PortalsFired and PortalsPlaced**. Initial gameplay verification took place on **December 2, 2026**. See the [pinned verification record](https://github.com/SGLifers/SGL/blob/d7f55d7b3fdbd270a8542a202d4c74c3d4f09e1f/docs/native-counter-pilot.md) and [read implementation](https://github.com/SGLifers/SGL/blob/d7f55d7b3fdbd270a8542a202d4c74c3d4f09e1f/src/SGL.Core/StatisticsNativeCounters.cs).
 
-A native stat key contains both an ID and Context. Several entries with the same tag can describe overlapping scopes. Preserve context dimensions rather than summing blindly. Runtime FName indices are session-specific; absent tags mean unknown rather than zero. See [the native stat stores](experimental-counters.md) for layouts and read methods.
+| Native suffix under `GameStats.Player.` | Verified evidence | Remaining limits |
+| --- | --- | --- |
+| `Assists` | Positive final-postgame bot entries observed | Individual assist events were not independently counted; not a controlled human-assist trial. |
+| `ShotsFired` | Cadence trials matched 10 shots, then 5 in a fresh match | Trigger/burst/projectile/pellet conventions for other weapons remain unverified. |
+| `Hits` | Five hits matched three body hits plus two head hits | Includes precision hits in this trial; multi-pellet and friendly/self/object behavior not established. |
+| `PrecisionHits` | Two native precision hits matched two Cadence head hits | Precision hits are not headshot kills. |
+| `Reloads` | One completed Cadence reload matched each trial | Started, canceled, partial and automatic-refill behavior not established. |
+| `PortalsFired` | Two portal shots matched two successful placements | Failed shots and replacements not independently tested. |
+| `PortalsPlaced` | Two successful placements matched the native count | Replacement and automatically created portal behavior not established. |
 
-Before deriving totals or accuracy, establish whether a shot means a trigger action, burst or projectile; whether hits include multiple pellets/targets; whether reloads mean started or completed actions; and how failed portal shots, replacements, deaths, weapon switches and round boundaries affect each value.
+A fresh match in the same game process returned five shots after the preceding ten-shot match. This supports a match reset in that scenario; it does not establish every death/life/round reset. Initial verification is complete for these scenarios, not all weapons and modes.
 
-Compiled Hangman survival definitions and `GameStats.Medal.*` tag strings also exist. Definitions alone do not prove that a readable per-player value exists. Surviving a sequence is not equivalent to winning the match.
+### Read conditions and contexts
+
+Read once at authoritative final postgame from current-world player states. A client can have an empty full store. Validate the executable profile, object ownership, reflected anchors, sparse allocation flags, finite integral counts and stable before/after reads. See [native stat stores](experimental-counters.md) for layouts and bounds.
+
+Each native key includes an ID and Context. Resolve existing names without creating them. Known dimensions are **team, optional platform, game mode, variant category, map, map category, weapon, faction**, and an additional **biome** dimension in Arena Royale. Weapon contexts identify loadout or dependent-loadout items. Preserve distinct weapon entries and require compatible non-weapon dimensions before match-level interpretation. Repeated stat/weapon keys or incompatible dimensions remain unresolved.
+
+Arena Royale biome contexts have been read in saved captures, and updated interpretation has offline saved-capture checks. A fresh automatic end-to-end match validation of that interpretation is pending. Dropping biome or treating its presence as corrupted data can lose readable counters; merging different biomes is also unsafe. This is separate from resolving the arena's displayed name.
+
+Runtime FName indices and fingerprints of those indices are session-specific. Missing entries are unknown, not zero; an explicit verified zero is zero. Retain readable dimension names rather than treating a runtime hash as a persistent match identity.
+
+## Per-match results
+
+**Final score, winner and draw** depend on game rules and explicit outcomes. Takedown uses round wins; summing raw round points or taking only the last round's winner is insufficient. Native `TeamID.TeamID` joins a `Team_N` outcome label to team/player rows. Display order, color and highest XP do not identify the winner. FFA outcomes require unambiguous player evidence rather than invented team membership.
+
+For Arena Royale, observed final evidence uses `Experience.Outcome.Winner`, `Experience.OutcomeReason.Takedown.TeamWipe` and a `Team_N` winner within the Hangman experience. Match N to the actual captured game team ID. Missing or ambiguous roster/outcome evidence leaves that match's result unknown. Top 3/Top 5 award events do not prove first place or supply exact placement.
+
+This reference documents individual-match facts; it does not inventory lifetime wins, matches played, win rates or downstream aggregates.
 
 ## Medals
 
-`MD_*` award codes are an open namespace. The [known-code catalog](statistic-catalog.md#known-medal-award-codes) is not a complete enum or a definition of every award condition. Preserve unfamiliar codes.
+The catalog retains **32 observed award codes** plus **Defender**, a recognized label/code not observed in the reviewed match-award inventory. It includes group captures, portal-suicide kills, killstreaks through 30 and multikills through 8. This is an observed inventory, not a complete enum.
 
-Keep each award's native code and recipient evidence. Duplicate names can prevent safe attribution. A displayed label does not establish an exact award rule. `MD_ThroughPortalKill`, the compiled tag `GameStats.Medal.ThroughPortalKill`, a hit through a portal and a time-based estimate of a portal kill are distinct observations.
+Preserve unfamiliar `MD_*` codes. Count each event once by source position and attribute its recipient only when match-local name evidence is unique. Labels do not establish complete award conditions. A `GameStats.Medal.*` gameplay-stat tag is a different representation from a log award code.
 
-## Unresolved statistics
+Hazard Kill does not establish a general storm-kill counter. A Takedown Team Wipe award does not establish an Arena Royale team-wipe count. Killstreak awards do not establish distinct streak sequences. Top 3/Top 5 awards do not supply a complete placement field.
 
-- **Portals walked through:** no verified cumulative counter. Last-teleport timestamps and movement teleport indices describe different state.
-- **Exact Royale placement, revives and MVP totals:** no general verified final counter. `MVPSelectedPlayerState` is a candidate selection reference with unresolved lifecycle and mode coverage.
-- **Accuracy and precision/headshot kills:** shot/hit scopes and units must agree. Precision hits are not precision kills; hit bone names alone are insufficient.
-- **Assists from KillsAndAssists minus Kills:** unsafe without matching scope, reset rules and credit semantics. `KillPlusAssistCount` in the UI is a separate field.
-- **Teabags, item pickups and complete career/rank/race totals:** a complete native read path is not established here. Historical leaderboard snapshots do not prove current memory availability.
+## Planned and incomplete match statistics
+
+| Statistic/source | Current status | Work still required |
+| --- | --- | --- |
+| Native `GameStats.Player.Kills` fallback | Experimental | A bounded postgame research read exists; a fresh Gun Game trial has not verified it. No in-progress kill-preservation path is established. |
+| Native Damage, Deaths, KillsAndAssists, Score, MedalsAwarded | Names/values identified; no verified alternative final-match read | Establish context, reset behavior and equivalence independently. Existing scoreboard/log sources remain usable. |
+| Quick-swap kills | Native name identified; not implemented | Verify `GameStats.Player.QuickSwapKills` values and meaning. |
+| Portals entered/walked through | Blocked | Passive tests were inconclusive; the native teleport hook crashed twice and remains disabled. |
+| Headshot/precision kills | Definition only; not implemented | Verify `GameStats.Medal.PrecisionKill`; do not substitute precision hits. |
+| General portal kills | Not implemented | Find a general match counter; flank, through-portal and portal-suicide awards are separate. |
+| MVP selection | Candidate field; not implemented | Verify `MVPSelectedPlayerState` lifecycle and per-mode semantics. |
+| Teabags | Not implemented | Find a current per-match source. Historical totals are not read-path evidence. |
+| Revives, chests looted, item pickups | Not implemented | Establish exact native fields and match-scoped counts. |
+| Exact Royale placement | Not implemented | Find explicit finishing-position evidence; do not infer it from row/XP order or threshold medals. |
+| Royale survival sequences | Four definitions only; not implemented | Verify player/team and closing-sequence variants of `Hangman*SequencesSurvived`. |
+| Standalone Royale team wipes and kills in storm | Not implemented | Establish raw-counter semantics independently of similarly named awards. |
+| Distinct killstreak sequences | Not implemented | Distinguish a streak sequence from successive medal thresholds. |
+| Active gameplay duration | Not implemented | Separate active play from transitions inside experience boundaries. |
+| Other definition-only medal statistics | No native numeric read | Assist Kill, Capture Point Kill/Wipe, Last Standing Kill, One-Hit Kill and Top Score Kill remain definition evidence. Separately collected log awards do not prove native representation equivalence. |
 
 ## Interpretation rules
 
-Preserve build, mode, source, raw text, units and uncertainty. Display strings may contain separators or localized formats. Unknown labels, duplicate labels, malformed numbers and missing values must not silently become zero. A displayed integer can differ from a more precise native double.
+Preserve build, mode, phase, authority, source, raw text, units and uncertainty. Unknown labels, duplicate labels, malformed numbers and missing values must not become zero. A displayed integer can differ from a native double.
 
-Distinguish bots using native bot evidence. A final scoreboard can omit departed participants, and game names can be duplicated or truncated. PlayerId and UObject/FName identity are session state, not durable player-account identities.
+Use native bot evidence. A final scoreboard can omit departed participants, and names can be duplicated or truncated. PlayerId and UObject/FName identity are session state, not durable account identities. Unverified sources stay listed as planned or experimental rather than being presented as collected statistics.

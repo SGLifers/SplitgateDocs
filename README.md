@@ -5,7 +5,7 @@ Community documentation for Splitgate, maintained by SGLifers. This repository i
 ## Documentation
 
 - [Native game data reference](docs/native/README.md) — logs, postgame memory, statistics, saved modes, loadouts, map archives and read methods, with verified and experimental evidence kept separate.
-- [Statistics and availability](docs/native/statistics.md) — current extraction, native counter candidates, medal codes, derived results and known gaps.
+- [Individual-match statistics](docs/native/statistics.md) — verified reads, experimental and planned counters, medal events, match outcomes and known gaps.
 - [Native evidence and open questions](docs/native/sources-and-gaps.md) — source references, verification limits and remaining questions about game data.
 - [Advanced settings reference](docs/settings/advanced-settings.md) — 115 settings across nine categories, including descriptions, control types, demonstrated ranges, enum choices, and source video timestamps.
 - [Advanced settings JSON](data/advanced-settings.json) — the same extraction in a structured format for tools and analysis.
@@ -13,7 +13,7 @@ Community documentation for Splitgate, maintained by SGLifers. This repository i
 
 ## Source and scope
 
-The native reference was reviewed on **December 1, 2026**, primarily for Windows x64 build **3.1-643074**. It includes inventories of 88 saved presets, 180 native setting entries, 72 serialized option classes and 151 reflected game types. It describes the game's structures and how to inspect them; it does not claim a complete game SDK or verified semantics for every discovered field. [Structured datasets](data/native/README.md) retain source and evidence limitations. No player records, private logs or live memory addresses are included.
+The native reference was reviewed on **December 1, 2026**, primarily for Windows x64 build **3.1-643074**; individual-match statistics were updated **December 4, 2026** with later controlled-counter evidence and planned read statuses. It includes inventories of 88 saved presets, 180 native setting entries, 72 serialized option classes and 151 reflected game types. It describes the game's structures and how to inspect them; it does not claim a complete game SDK or verified semantics for every discovered field. [Structured datasets](data/native/README.md) retain source and evidence limitations. No player records, private logs or live memory addresses are included.
 
 The advanced settings extraction covers the **Standard Rules** tab in game build **3.1-643074**, transcribed from a recording named **all advanced settings.mp4**. The recording is not included in this repository; timestamps refer to positions in that recording.
 

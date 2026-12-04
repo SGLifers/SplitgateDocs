@@ -50,7 +50,7 @@ Example reader bounds are 32 labels/cells, 32 team groups and 64 total player ro
 | Multi-team Hotzone | XP, Kills, Damage, Deaths, Captures | Exact mode/variant still needs native name evidence where generic experiences overlap |
 | FFA One in the Chamber | Score, XP, Kills, Damage, Deaths | Displayed Score is not inferred to equal Kills |
 | Gun Game | Score, XP, Damage, Deaths | No Kills column in the inspected layout; do not synthesize it from Score |
-| Arena Royale | XP, Kills, Damage, Deaths | Exact individual placement, revives and assists remain unverified |
+| Arena Royale | XP, Kills, Damage, Deaths | These columns do not supply assists, precision hits or other native-store counters. Exact placement and revives remain unverified. |
 
 This is an observed-layout list, not a promise of identical columns in every preset or build. Interpret each unique displayed label in its own mode. Score is mode-specific; it must not be assumed to mean kills. Splitball capture-column semantics need independent verification.
 
@@ -90,6 +90,6 @@ Use one distinct voted name first. With no voted name, one distinct current-zone
 
 ## Outcomes and identities
 
-Associate winner labels from authoritative outcomes with native game team IDs and player rows. UI order, color, highest XP and bot flags cannot establish a winner. FFA winners need unambiguous player-label evidence and must not inherit invented team names. [Royale Wins](statistics.md#derived-results) is a derived statistic with narrower eligibility requirements.
+Associate winner labels from authoritative outcomes with native game team IDs and player rows. UI order, color, highest XP and bot flags cannot establish a winner. FFA winners need unambiguous player-label evidence and must not inherit invented team names. Arena Royale requires matching the final Hangman outcome to the actual native team IDs; see [per-match results](statistics.md#per-match-results).
 
 Game names, PlayerId and UObject/FName identities are not stable account identities. Preserve duplicate names and missing participants. A final scoreboard may omit players who left earlier in the match.
