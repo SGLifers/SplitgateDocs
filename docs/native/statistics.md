@@ -1,6 +1,6 @@
 # Individual-match statistics
 
-Reviewed **December 4, 2026**, for Windows x64 build **3.1-643074**. This reference describes one match: displayed postgame cells, log events, contextual native counters, round results and final outcome evidence. Career totals, historical leaderboard snapshots, ranked/race datasets and calculated ratios are outside its scope.
+Reviewed **December 10, 2026**, for Windows x64 build **3.1-643074**. This reference describes one match: displayed postgame cells, log events, contextual native counters, round results and final outcome evidence. Career totals, historical leaderboard snapshots, ranked/race datasets and calculated ratios are outside its scope.
 
 The [catalog](statistic-catalog.md) / [JSON](../../data/native/statistics.json) contains **42 match-source/research entries**, **33 known medal codes** and **32 compiled gameplay-stat tag strings**. An overlapping inventory retains **44 named gameplay-stat tags**. Alternative representations of the same statistic are listed separately; these are not counts of independent verified counters. Planned match statistics remain listed even when no working read exists.
 
@@ -23,7 +23,7 @@ Evidence describes what was verified; read status describes whether an example c
 | Statistic | Native source | Read status and interpretation |
 | --- | --- | --- |
 | XP | Postgame `XP` cell | Implemented; displayed integer points. |
-| Kills | Postgame `Kills` cell | Implemented where present. Gun Game can omit the column or show an unreliable final value; no verified native fallback is established. |
+| Kills | Postgame `Kills` cell | Implemented where present. Gun Game can omit the column or show an unreliable final value; a verified native fallback for the omitted-column Gun Game layout is described below. |
 | Deaths | Postgame `Deaths` cell | Implemented; not inferred from unnamed health-component events. |
 | Damage | Postgame `Damage` cell | Implemented; displayed integer points. Native-store damage is a separate representation. |
 | Hill Time | Postgame `Hill Time` cell | Implemented for observed King of the Hill layouts; seconds confirmed against a 17-second trial. Team scores and individual hill time are different values. |
@@ -69,6 +69,12 @@ For Arena Royale, observed final evidence uses `Experience.Outcome.Winner`, `Exp
 
 This reference documents individual-match facts; it does not inventory lifetime wins, matches played, win rates or downstream aggregates.
 
+## Gun Game native kills
+
+On **December 10, 2026**, a fresh authoritative Gun Game match on Abyss (`PortalWarsGameVariant:GV_GunGame_FFA_Default`) verified `GameStats.Player.Kills`: the player reported **25 kills**, and 25 separate weapon contexts each contained one kill. All entries shared the same team, platform, game mode, variant category, map, map category and faction. Only the weapon dimension differed. The final displayed layout contained XP, Damage and Deaths, without Kills.
+
+Read the full native stat map with the same build, world, player identity, reflected layout, sparse-allocation, bounds and stable-read checks used for the seven counters above. Resolve only existing names. Require `VariantCategory.Arena.GunGame` and `MapCategory.Arena`; reject duplicate stat/weapon entries or mismatched nonweapon dimensions. Sum disjoint weapon entries only after those checks. Missing entries are unknown, not zero. This trial does not establish a fallback for other variants, overlapping contexts, round/life resets or a displayed zero. No native hook or memory write was needed. See the [pinned read and verification record](https://github.com/SGLifers/SGL/blob/bf03f86/docs/native-statistics.md).
+
 ## Medals
 
 The catalog retains **32 observed award codes** plus **Defender**, a recognized label/code not observed in the reviewed match-award inventory. It includes group captures, portal-suicide kills, killstreaks through 30 and multikills through 8. This is an observed inventory, not a complete enum.
@@ -81,7 +87,7 @@ Hazard Kill does not establish a general storm-kill counter. A Takedown Team Wip
 
 | Statistic/source | Current status | Work still required |
 | --- | --- | --- |
-| Native `GameStats.Player.Kills` fallback | Experimental | A bounded postgame research read exists; a fresh Gun Game trial has not verified it. No in-progress kill-preservation path is established. |
+| Native `GameStats.Player.Kills` fallback | Implemented; controlled Gun Game verification | One hosted Abyss trial matched 25 kills across 25 weapon contexts. Other variants, round/life reset behavior and unreliable displayed values need separate verification. No in-progress preservation is established. |
 | Native Damage, Deaths, KillsAndAssists, Score, MedalsAwarded | Names/values identified; no verified alternative final-match read | Establish context, reset behavior and equivalence independently. Existing scoreboard/log sources remain usable. |
 | Quick-swap kills | Native name identified; not implemented | Verify `GameStats.Player.QuickSwapKills` values and meaning. |
 | Portals entered/walked through | Blocked | Passive tests were inconclusive; the native teleport hook crashed twice and remains disabled. |

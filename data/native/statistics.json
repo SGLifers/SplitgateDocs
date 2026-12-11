@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "reviewedAt": "2026-12-04",
+  "reviewedAt": "2026-12-10",
   "gameBuild": "3.1-643074",
   "note": "Individual-match game data only: displayed cells, log events, contextual native counters, match outcomes and planned read paths. Career totals, historical leaderboard snapshots, ranked/race datasets and calculated ratios are outside this inventory. Name presence does not establish a usable value or its scope.",
   "sources": {
@@ -13,7 +13,7 @@
     "counterVerification": "https://github.com/SGLifers/SGL/blob/d7f55d7b3fdbd270a8542a202d4c74c3d4f09e1f/docs/native-counter-pilot.md",
     "counterLocatorExample": "https://github.com/SGLifers/SGL/blob/d7f55d7b3fdbd270a8542a202d4c74c3d4f09e1f/mods/SGLStatsPoC/Scripts/counters.lua",
     "arenaContextExample": "https://github.com/SGLifers/SGL/blob/1be342c540fa5f97362b28345080732c40f6cf25/src/SGL.Core/StatisticsNativeProjection.cs",
-    "nativeKillsResearch": "Unpublished bounded postgame native-kills research reader reviewed December 4, 2026; no fresh Gun Game gameplay verification or public numeric values.",
+    "nativeKillsResearch": "https://github.com/SGLifers/SGL/blob/bf03f86/docs/native-statistics.md",
     "medalObservation": "Sanitized award-code inventory reviewed December 4, 2026; original logs and player records are not redistributed."
   },
   "statistics": [
@@ -23,7 +23,7 @@
       "status": "observed_game_value",
       "unit": "count",
       "scope": "Displayed postgame row in a validated supported layout",
-      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout. Gun Game can omit the Kills column or show an unreliable final value; no verified fallback is established.",
+      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout. Gun Game can omit Kills; the separately verified native per-weapon source is documented in stat-023. An unreliable displayed final value remains a separate issue.",
       "reference": "stat-001",
       "collectionStatus": "implemented",
       "scopeType": "player_match"
@@ -283,14 +283,14 @@
     },
     {
       "label": "Kills",
-      "source": "native_stat_research",
-      "status": "observed_native_name",
-      "unit": "unverified",
-      "scope": "Contextual native store/name discovery",
-      "notes": "A bounded postgame native-kills research reader exists. It has not been verified in a fresh Gun Game match and does not establish recovery of kills missing from the final scoreboard.",
+      "source": "full_native_stat_store",
+      "status": "controlled_verification",
+      "unit": "count",
+      "scope": "Authoritative final Gun Game postgame; separate named match/team/weapon contexts",
+      "notes": "A fresh hosted Gun Game trial on Abyss matched 25 reported kills to 25 disjoint weapon contexts totaling 25. Verified variant GV_GunGame_FFA_Default and category VariantCategory.Arena.GunGame. Final displayed columns were XP, Damage and Deaths, with no Kills column. Do not combine overlapping or mixed contexts, infer absent zeros, replace displayed values, or generalize to other modes without verification.",
       "nativeName": "GameStats.Player.Kills",
       "reference": "stat-023",
-      "collectionStatus": "experimental",
+      "collectionStatus": "implemented",
       "scopeType": "player_match_context",
       "evidenceSources": [
         "nativeKillsResearch"

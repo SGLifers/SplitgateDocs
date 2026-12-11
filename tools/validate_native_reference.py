@@ -106,11 +106,11 @@ require(len(stats['researchGameplayStatTagNames']) == 44 and len(set(stats['rese
 require(set(stats['compiledGameplayStatTags']) <= set(stats['researchGameplayStatTagNames']), 'Compiled tags missing from union')
 require(all(s['nativeName'] in stats['researchGameplayStatTagNames'] for s in stats['statistics'] if 'nativeName' in s), 'Native statistic missing from tag union')
 counts = [s for s in stats['statistics'] if s['source'] == 'full_native_stat_store']
-require(len(counts) == 7 and all(s['collectionStatus'] == 'implemented' and s['unit'] == 'count' for s in counts), 'Verified counter coverage changed')
-require(sum(s['status'] == 'controlled_verification' for s in counts) == 6, 'Controlled counter evidence changed')
+require(len(counts) == 8 and all(s['collectionStatus'] == 'implemented' and s['unit'] == 'count' for s in counts), 'Verified counter coverage changed')
+require(sum(s['status'] == 'controlled_verification' for s in counts) == 7, 'Controlled counter evidence changed')
 require(next(s for s in counts if s['nativeName'].endswith('.Assists'))['status'] == 'observed_native_value', 'Assist evidence overstated')
 require({s['nativeName'] for s in counts} == {'GameStats.Player.' + n for n in
-        ('Assists','ShotsFired','Hits','PrecisionHits','Reloads','PortalsFired','PortalsPlaced')}, 'Missing planned verified counter')
+        ('Assists','ShotsFired','Hits','PrecisionHits','Reloads','PortalsFired','PortalsPlaced','Kills')}, 'Missing planned verified counter')
 require(all(set(s) <= {'reference','label','source','status','unit','scope','scopeType','notes','nativeName','collectionStatus','evidenceSources'}
             for s in stats['statistics']), 'Unexpected statistic metadata')
 require(all(s['collectionStatus'] in stats['collectionStatuses'] for s in stats['statistics']), 'Unknown collection status')

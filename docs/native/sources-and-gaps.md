@@ -43,7 +43,7 @@ The inventory is not a complete SDK. Some lists include inherited fields without
 ## Open questions
 
 - Broader weapon, round/life-reset and mode coverage for the seven initially verified counters. Controlled Cadence and successful-portal trials no longer remain unverified; assist event-by-event validation is still limited.
-- A verified native-kills fallback for Gun Game when the final scoreboard omits or loses kills. A local research reader exists but has no fresh-match verification; it is not a proven recovery mechanism.
+- Broader native-kills coverage beyond the verified Gun Game omitted-column case. A fresh Abyss trial matched 25 kills across 25 weapon contexts; other variants, round/life resets and unreliable displayed values remain open.
 - A cumulative portal-traversal source. The attempted native teleport hook caused repeatable access violations and is not a verified read method.
 - Exact Royale placement, revives, chests looted, general portal kills, teabags, MVP semantics, active gameplay duration and native definition-only counters. See the [complete planned match-source inventory](statistic-catalog.md#match-source-inventory).
 - Splitball objective-column semantics, uninspected scoreboard layouts and localization differences.
