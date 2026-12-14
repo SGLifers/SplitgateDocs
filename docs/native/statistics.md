@@ -75,6 +75,26 @@ On **December 10, 2026**, a fresh authoritative Gun Game match on Abyss (`Portal
 
 Read the full native stat map with the same build, world, player identity, reflected layout, sparse-allocation, bounds and stable-read checks used for the seven counters above. Resolve only existing names. Require `VariantCategory.Arena.GunGame` and `MapCategory.Arena`; reject duplicate stat/weapon entries or mismatched nonweapon dimensions. Sum disjoint weapon entries only after those checks. Missing entries are unknown, not zero. This trial does not establish a fallback for other variants, overlapping contexts, round/life resets or a displayed zero. No native hook or memory write was needed. See the [pinned read and verification record](https://github.com/SGLifers/SGL/blob/bf03f86/docs/native-statistics.md).
 
+## Headshot kills, MVP awards and teabags
+
+Reviewed **December 13, 2026** on the same pinned Windows build. These tags use the host's full native stat store and the same bounded, stable final-postgame read conditions as the seven counters above.
+
+| Native tag | Scope | Evidence and limits |
+| --- | --- | --- |
+| `GameStats.Medal.PrecisionKill` | Player/match with weapon context | Five positive bot entries observed in hosted Team Deathmatch on Abyss. Individual headshot kills were not independently counted. This is separate from precision hits. |
+| `GameStats.Player.MVP.Match` | Player/match, no weapon | One positive entry agreed with the current game state's selected MVP. |
+| `GameStats.Player.MVP.Team` | Player/match, no weapon | One positive entry per team in that trial. |
+| `GameStats.Player.BestOnTeam` | Player/match, no weapon | Recipients agreed with team MVP in that trial; equivalence across modes is not established. |
+| `GameStats.Player.Teabags` | Candidate player/match, no weapon | Existing runtime name verified; optional bounded reader implemented. Positive gameplay count remains unverified. |
+
+`/Script/GameFramework1047.GF1047ScoreMVPComponent.MVPSelectedPlayerState` is a weak object reference at offset 256 in the inspected build. Require the component's owner to be the current authoritative game state, then resolve and validate the weak player-state reference against the current roster. That selection agreed with the positive `MVP.Match` entry in the observed trial; highest XP alone is not MVP evidence.
+
+`/Script/GameFramework1047.GF1047Character:ServerRegisterTeabags` takes a `TeabaggedPlayerStates` array. The character also has a reflected `TeabagDistance` float at offset 2604. These establish related native structures, not independently verified teabag-count rules. Teabag Confirmed objective captures are a different statistic.
+
+Weapon headshot entries may be summed only across disjoint weapons with identical nonweapon dimensions. MVP/best-on-team/teabag entries require a single context without weapon scope. Reject duplicate entries and incompatible team, mode, map, faction, platform or biome dimensions. Explicit MVP-type awards are bounded to zero or one; absent entries remain unknown, including nonrecipients. Broader mode and round-reset behavior remains unverified. No new hook or active-match polling is required. See the [read and verification record](https://github.com/SGLifers/SGL/blob/286fc8d/docs/missing-match-stats.md).
+
+Native `GameStats.Player.Wins` and `GameStats.Medal.Match.Win` returned positive values for both teams in a forced-draw diagnostic. They are not a verified alternative to explicit match outcomes.
+
 ## Medals
 
 The catalog retains **32 observed award codes** plus **Defender**, a recognized label/code not observed in the reviewed match-award inventory. It includes group captures, portal-suicide kills, killstreaks through 30 and multikills through 8. This is an observed inventory, not a complete enum.
@@ -91,10 +111,10 @@ Hazard Kill does not establish a general storm-kill counter. A Takedown Team Wip
 | Native Damage, Deaths, KillsAndAssists, Score, MedalsAwarded | Names/values identified; no verified alternative final-match read | Establish context, reset behavior and equivalence independently. Existing scoreboard/log sources remain usable. |
 | Quick-swap kills | Native name identified; not implemented | Verify `GameStats.Player.QuickSwapKills` values and meaning. |
 | Portals entered/walked through | Blocked | Passive tests were inconclusive; the native teleport hook crashed twice and remains disabled. |
-| Headshot/precision kills | Definition only; not implemented | Verify `GameStats.Medal.PrecisionKill`; do not substitute precision hits. |
+| Headshot kills | Implemented; positive native values observed | Independent counted kills, broader modes and round resets remain unverified. Do not substitute precision hits. |
 | General portal kills | Not implemented | Find a general match counter; flank, through-portal and portal-suicide awards are separate. |
-| MVP selection | Candidate field; not implemented | Verify `MVPSelectedPlayerState` lifecycle and per-mode semantics. |
-| Teabags | Not implemented | Find a current per-match source. Historical totals are not read-path evidence. |
+| Match/team MVP and best on team | Implemented; positive native values observed | Match MVP agreed with the selected-player component. Other modes and round lifecycle remain unverified. |
+| Teabags | Experimental bounded reader; runtime name verified | Verify a positive numeric gameplay count and count/reset semantics. |
 | Revives, chests looted, item pickups | Not implemented | Establish exact native fields and match-scoped counts. |
 | Exact Royale placement | Not implemented | Find explicit finishing-position evidence; do not infer it from row/XP order or threshold medals. |
 | Royale survival sequences | Four definitions only; not implemented | Verify player/team and closing-sequence variants of `Hangman*SequencesSurvived`. |

@@ -1,6 +1,6 @@
 # Native stat stores
 
-Reviewed December 4, 2026, for Windows x64 build **3.1-643074**. The full map contains seven counters with initial gameplay verification, alongside names and definitions whose meanings remain unverified. A readable number alone is not a final-match total. [Verification evidence and planned reads](statistics.md) distinguish these cases.
+Reviewed December 13, 2026, for Windows x64 build **3.1-643074**. The full map contains seven original counters with initial gameplay verification, a verified Gun Game kill source, and observed headshot/MVP counters. The optional teabag reader still lacks positive-count verification. A readable number alone is not a final-match total. [Verification evidence and planned reads](statistics.md) distinguish these cases.
 
 ## Two different stat stores
 
