@@ -95,6 +95,14 @@ Weapon headshot entries may be summed only across disjoint weapons with identica
 
 Native `GameStats.Player.Wins` and `GameStats.Medal.Match.Win` returned positive values for both teams in a forced-draw diagnostic. They are not a verified alternative to explicit match outcomes.
 
+## Quick-swap, portal-suicide and per-weapon kills
+
+`GameStats.Player.QuickSwapKills` and `GameStats.Medal.PortalSuicideKill` were resolved as existing runtime names on December 13, 2026. Bounded optional readers are implemented, but positive gameplay counts for these two tags remain unverified. Portal-suicide kills mean sending an enemy through a portal to their death; `ThroughPortalKill` and `PortalFlankKill` are separate events.
+
+Accept a single match scope, or sum disjoint weapon contexts only when every nonweapon dimension agrees. Reject duplicate weapons, mixed aggregate/weapon scopes, invalid identifiers and incompatible dimensions. Missing values remain unknown. This uses the same final-postgame read path without new hooks or active-match polling.
+
+Native `GameStats.Player.Kills` weapon entries can be preserved in any validated mode context. A saved Classic Team Deathmatch capture contained five positive weapon-kill rows compatible with the displayed results. Its displayed Kills cell represented `KillPlusAssistCount`: two rows had one more displayed elimination than pure native kills, agreeing with their native assists. Reconcile a weapon breakdown against displayed kills or native kills plus explicit native assists; omit incompatible breakdowns rather than distributing a residual or inventing weapon zeros. Other modes and multi-round lifecycles need independent gameplay checks. This does not establish a general whole-player fallback when a Kills column is absent. See the [read and verification record](https://github.com/SGLifers/SGL/blob/740c4bc/docs/portal-and-weapon-stats.md).
+
 ## Medals
 
 The catalog retains **32 observed award codes** plus **Defender**, a recognized label/code not observed in the reviewed match-award inventory. It includes group captures, portal-suicide kills, killstreaks through 30 and multikills through 8. This is an observed inventory, not a complete enum.
@@ -109,10 +117,10 @@ Hazard Kill does not establish a general storm-kill counter. A Takedown Team Wip
 | --- | --- | --- |
 | Native `GameStats.Player.Kills` fallback | Implemented; controlled Gun Game verification | One hosted Abyss trial matched 25 kills across 25 weapon contexts. Other variants, round/life reset behavior and unreliable displayed values need separate verification. No in-progress preservation is established. |
 | Native Damage, Deaths, KillsAndAssists, Score, MedalsAwarded | Names/values identified; no verified alternative final-match read | Establish context, reset behavior and equivalence independently. Existing scoreboard/log sources remain usable. |
-| Quick-swap kills | Native name identified; not implemented | Verify `GameStats.Player.QuickSwapKills` values and meaning. |
+| Quick-swap kills | Experimental bounded reader; runtime name verified | Verify positive `GameStats.Player.QuickSwapKills` counts and quick-swap timing semantics. |
 | Portals entered/walked through | Blocked | Passive tests were inconclusive; the native teleport hook crashed twice and remains disabled. |
 | Headshot kills | Implemented; positive native values observed | Independent counted kills, broader modes and round resets remain unverified. Do not substitute precision hits. |
-| General portal kills | Not implemented | Find a general match counter; flank, through-portal and portal-suicide awards are separate. |
+| Portal kills (portal-suicide) | Experimental bounded reader; runtime name verified | Verify positive `GameStats.Medal.PortalSuicideKill` counts. Keep flank and through-portal kills separate. |
 | Match/team MVP and best on team | Implemented; positive native values observed | Match MVP agreed with the selected-player component. Other modes and round lifecycle remain unverified. |
 | Teabags | Experimental bounded reader; runtime name verified | Verify a positive numeric gameplay count and count/reset semantics. |
 | Revives, chests looted, item pickups | Not implemented | Establish exact native fields and match-scoped counts. |

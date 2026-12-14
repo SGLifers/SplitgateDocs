@@ -16,7 +16,9 @@
     "nativeKillsResearch": "https://github.com/SGLifers/SGL/blob/bf03f86/docs/native-statistics.md",
     "medalObservation": "Sanitized award-code inventory reviewed December 4, 2026; original logs and player records are not redistributed.",
     "matchCounterVerification": "https://github.com/SGLifers/SGL/blob/286fc8d/docs/missing-match-stats.md",
-    "matchCounterReadExample": "https://github.com/SGLifers/SGL/blob/286fc8d/src/SGL.Core/StatisticsNativeMatchStats.cs"
+    "matchCounterReadExample": "https://github.com/SGLifers/SGL/blob/286fc8d/src/SGL.Core/StatisticsNativeMatchStats.cs",
+    "killCounterReadExample": "https://github.com/SGLifers/SGL/blob/740c4bc/src/SGL.Core/StatisticsNativeMatchStats.cs",
+    "weaponKillVerification": "https://github.com/SGLifers/SGL/blob/740c4bc/docs/portal-and-weapon-stats.md"
   },
   "statistics": [
     {
@@ -25,7 +27,7 @@
       "status": "observed_game_value",
       "unit": "count",
       "scope": "Displayed postgame row in a validated supported layout",
-      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout. Gun Game can omit Kills; the separately verified native per-weapon source is documented in stat-023. An unreliable displayed final value remains a separate issue.",
+      "notes": "Map by a unique displayed label, not cell position alone. Not guaranteed present in every layout. Gun Game can omit Kills; the separately verified native per-weapon source is documented in stat-023. An unreliable displayed final value remains a separate issue. In the observed Classic Team Deathmatch layout the Kills cell represented KillPlusAssistCount: native kills plus assists. Preserve the displayed value and distinguish pure weapon kills from eliminations.",
       "reference": "stat-001",
       "collectionStatus": "implemented",
       "scopeType": "player_match"
@@ -289,7 +291,7 @@
       "status": "controlled_verification",
       "unit": "count",
       "scope": "Authoritative final Gun Game postgame; separate named match/team/weapon contexts",
-      "notes": "A fresh hosted Gun Game trial on Abyss matched 25 reported kills to 25 disjoint weapon contexts totaling 25. Verified variant GV_GunGame_FFA_Default and category VariantCategory.Arena.GunGame. Final displayed columns were XP, Damage and Deaths, with no Kills column. Do not combine overlapping or mixed contexts, infer absent zeros, replace displayed values, or generalize to other modes without verification.",
+      "notes": "A fresh hosted Gun Game trial on Abyss matched 25 reported kills to 25 disjoint weapon contexts totaling 25. Verified variant GV_GunGame_FFA_Default and category VariantCategory.Arena.GunGame. Final displayed columns were XP, Damage and Deaths, with no Kills column. Do not combine overlapping or mixed contexts, infer absent zeros, replace displayed values, or generalize to other modes without verification. Per-weapon entries are also readable in other validated mode contexts. Five positive Classic Team Deathmatch rows reconciled against displayed kills or displayed kills including native assists. Do not expand the verified whole-player fallback from this evidence; incompatible or incomplete breakdowns remain unknown.",
       "nativeName": "GameStats.Player.Kills",
       "reference": "stat-023",
       "collectionStatus": "implemented",
@@ -346,16 +348,20 @@
       "scopeType": "player_match"
     },
     {
-      "label": "QuickSwapKills",
-      "source": "native_stat_research",
+      "label": "Quick-swap kills",
+      "source": "full_native_stat_store",
       "status": "observed_native_name",
-      "unit": "unverified",
-      "scope": "Contextual native store/name discovery",
-      "notes": "Native-name presence does not independently establish final-match units, reset scope or equivalence with displayed columns.",
+      "unit": "count",
+      "scope": "Candidate player/match total with optional disjoint weapon contexts",
+      "notes": "Runtime name verified. A bounded optional reader accepts one match scope or disjoint weapon contexts, rejecting overlapping aggregate/weapon entries. Positive gameplay-count and quick-swap timing semantics remain unverified.",
       "nativeName": "GameStats.Player.QuickSwapKills",
       "reference": "stat-028",
-      "collectionStatus": "not_implemented",
-      "scopeType": "player_match"
+      "collectionStatus": "experimental",
+      "scopeType": "player_match_context",
+      "evidenceSources": [
+        "killCounterReadExample",
+        "weaponKillVerification"
+      ]
     },
     {
       "label": "HangmanSequencesSurvived",
@@ -488,14 +494,19 @@
     },
     {
       "reference": "stat-041",
-      "label": "Portal kills",
-      "source": "research_gap",
-      "status": "unknown",
-      "unit": "unverified",
-      "scope": "Individual player in one match; read path unestablished",
-      "scopeType": "player_match",
-      "collectionStatus": "not_implemented",
-      "notes": "No verified general portal-kill counter. Portal flank, through-portal and portal-suicide award events are separate observations."
+      "label": "Portal kills (portal-suicide)",
+      "source": "full_native_stat_store",
+      "status": "observed_native_name",
+      "unit": "count",
+      "scope": "Candidate player/match total with optional disjoint weapon contexts",
+      "scopeType": "player_match_context",
+      "collectionStatus": "experimental",
+      "notes": "Portal-suicide kills describe sending an enemy through a portal to their death. The existing native name is verified and a bounded optional reader is implemented. Positive numeric gameplay counts remain unverified. ThroughPortalKill and PortalFlankKill are separate tags and are not added to this total.",
+      "nativeName": "GameStats.Medal.PortalSuicideKill",
+      "evidenceSources": [
+        "killCounterReadExample",
+        "weaponKillVerification"
+      ]
     },
     {
       "reference": "stat-042",
@@ -956,6 +967,7 @@
     "Missing entries remain unknown, explicit zero remains zero, and overlapping or incompatible context dimensions must not be silently summed.",
     "Headshot kills, match MVP, team MVP and best-on-team have positive native values from one hosted Team Deathmatch trial; headshot events were not independently counted and broader mode/reset semantics remain unverified.",
     "Teabags have a verified runtime name and bounded experimental reader, but no positive gameplay-count verification.",
-    "Native win-like tags returned positive values for both teams in a forced draw; do not treat those tags as an independently verified win source."
+    "Native win-like tags returned positive values for both teams in a forced draw; do not treat those tags as an independently verified win source.",
+    "QuickSwapKills and PortalSuicideKill names are verified and optional readers implemented; positive counts still require gameplay verification. Per-weapon kills outside Gun Game require scoreboard reconciliation, including observed elimination-style Kills cells that include assists."
   ]
 }
